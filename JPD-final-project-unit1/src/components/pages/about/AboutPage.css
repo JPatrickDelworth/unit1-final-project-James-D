@@ -1,0 +1,59 @@
+#about-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#about-title {
+    display:flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+#submission-form-title {
+    align-items: center;
+    padding-top: 20px;
+}
+
+#form-box-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#form-container {
+    display: flex;
+    flex-direction: row;
+    width: 50%;
+    justify-content: center;
+    padding: 10px;
+}
+
+#name {
+    margin-right: 5px;
+}
+
+#email {
+    margin-left: 5px;
+}
+
+
+#submit-button {
+    margin-top: 10px;
+}
+
+#comment-container {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+
+}
+
+#comments-title {
+    align-items: center;
+    padding: 20px;
+}
+
+#comments-list {
+    align-items: center;
+}

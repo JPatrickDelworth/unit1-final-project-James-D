@@ -1,4 +1,5 @@
 import LogoContainer from "../../layout/LogoContainer"
+import './PricePage.css'
 
 
 
