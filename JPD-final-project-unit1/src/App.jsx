@@ -10,7 +10,7 @@ import Footer from './components/layout/Footer'
 function App() {
 
   return (
-    <div>
+    <div id="app">
     
       <Header />
 
@@ -22,6 +22,7 @@ function App() {
       </Routes>
 
       <Footer />
+
 
     </div>  
       

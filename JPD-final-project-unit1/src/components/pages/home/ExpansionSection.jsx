@@ -1,8 +1,12 @@
-
+import './HomePage.css'
 
 
 function ExpansionSection () {
-    return "Expansion Container";
+    return (
+        <div id="expansion-container">
+            [EXPANSION CONTAINER]   
+        </div>
+    )
 }
 
 export default ExpansionSection

@@ -1,9 +1,13 @@
-//import{ useState } from 'react'
+import './Layout.css'
 
 
 function Gallery() {
 
-    return "Image Carousel Here";
+    return (
+        <div id="gallery">
+            [GALLERY CONTAINER]
+        </div>
+    )
 
 }
 

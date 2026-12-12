@@ -1,6 +1,7 @@
 import LogoContainer from "../../layout/LogoContainer"
 
 
+
 function CharNClassPage() {
 
     return (

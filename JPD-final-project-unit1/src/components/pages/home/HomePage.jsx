@@ -3,6 +3,7 @@ import Gallery from '../../layout/Gallery.jsx'
 import ExpansionSection from './ExpansionSection.jsx'
 import { hook } from '../../data/overview.js'
 import plotHook from '../../../assets/hook/Hook Image.png'
+import './HomePage.css'
 
 function HomePage() {
 
