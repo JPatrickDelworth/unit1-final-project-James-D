@@ -1,9 +1,84 @@
+import { useState, useEffect } from 'react'
 import LogoContainer from "../../layout/LogoContainer"
+import { aboutMe } from '../../data/aboutme.js'
 import './AboutPage.css'
 
 
 
 function AboutPage() {
+const sampleComments = [
+        {
+            name: "Heironymus Bosch",
+            email: "hgbosch@yesThisIsPurgatory.com",
+            comment: "Your quaint little attempt at a website has temporarily quelled the horrific visage of the netherworld that plagues my canvas.",
+            date: "November 14, 1485  • 3:07 AM"
+        },
+        {
+            name: "The McGriddle",
+            email: "breakfastbitch@imluvinit.com",
+            comment: "Eat me, and know heartburn.",
+            date: "December 09, 2026  • 10:17 PM"
+        }
+    ];
+
+    const [comments, setComments] = useState (() => {
+        const savedComments = localStorage.getItem("comments");
+
+        if(savedComments) {
+            return JSON.parse(savedComments);
+        }
+
+        return sampleComments;
+    });
+
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        comment: ""
+    });
+
+    useEffect(() => {
+        localStorage.setItem("comments", JSON.stringify(comments));
+    }, [comments]);
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        if (
+            formData.name.trim() === "" || formData.email.trim() === "" || formData.comment.trim() === ""
+        ) {
+            return;
+        };
+
+        const now = new Date();
+
+        const currentDate = 
+            now.toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric"
+            }) + " • " +
+            now.toLocaleTimeString ("en-US", {
+                hour: "numeric",
+                minute: "2-digit",
+                hour12: true
+            });
+
+            setComments ([
+                {
+                    name: formData.name,
+                    email: formData.email,
+                    comment: formData.comment,
+                    date: currentDate
+                },
+                ...comments
+            ]);
+            setFormData ({
+                name: "",
+                email: "",
+                comment: ""
+            })
+
+    }
 
     return (
         <div id="about-page">
@@ -13,7 +88,7 @@ function AboutPage() {
                     <div id="about-title">About Me</div>
                 </div>
                 <div id="about-text-container">
-                    <div id="about-text">[About Me Info]</div>
+                    <div id="about-text">{aboutMe}</div>
                 </div>
             </div>
             <div id="form-box-container">
@@ -21,35 +96,66 @@ function AboutPage() {
                     <div id="submission-form-title">Visitor Reply Submission Form</div>
                 </div>
                 <div id="form-container">
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        placeholder="Name" 
-                        required
-                    />
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Email"
-                        required
+                    <form className="form" onSubmit={handleSubmit}>
+                        <div id="id-form-container">
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Name"
+                                value={formData.name}
+                                onChange={(event) => {
+                                    setFormData({
+                                        ...formData,
+                                        name: event.target.value
+                                    });
+                                }}
+                                required
+                            />
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Email"
+                                value={formData.email}
+                                onChange={(event) => {
+                                    setFormData({
+                                        ...formData,
+                                        email: event.target.value
+                                    });
+                                }}
+                                required
+                                />
+                        </div>
+                        <textarea 
+                            id="message"
+                            name="message"
+                            rows="10"
+                            cols="30"
+                            placeholder="Comments..."
+                            value={formData.comment}
+                                onChange={(event) => {
+                                    setFormData({
+                                        ...formData,
+                                        comment: event.target.value
+                                    });
+                                }}
+                            required
                         />
+                        <input id="submit-button" type="submit" value="Submit" />
+                    </form>
                 </div>
-                <textarea 
-                    id="message"
-                    name="message"
-                    rows="10"
-                    cols="30"
-                    placeholder="Comments..."
-                    required
-                />
-                <input id="submit-button" type="submit" value="Submit" />
             </div>
             <div id="comment-container">
                 <div id="comments-title">Visitor Comments</div>
                 <div id="comments-list">
-                    [PLACEHOLDER COMMENTS SECTION]                    
+                    {comments.map((comment, index) => (
+                        <div className="comment-card" key={index}>
+                            <div id="comment-name-data">{comment.name}</div>
+                            <div id="comment-date">{comment.date}</div>
+                            <p id="comment-text-data">{comment.comment}</p>
+                        </div>
+                    ))}                    
                 </div>
             </div>
 

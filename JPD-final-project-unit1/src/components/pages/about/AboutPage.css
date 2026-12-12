@@ -23,10 +23,20 @@
 
 #form-container {
     display: flex;
-    flex-direction: row;
-    width: 50%;
+    flex-direction: column;
     justify-content: center;
     padding: 10px;
+}
+
+#id-form-container {
+    display: flex;
+    padding: 10px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 #name {
@@ -46,6 +56,7 @@
     display: flex;
     flex-direction: column;
     padding: 20px;
+    align-items: center;
 
 }
 
@@ -56,4 +67,8 @@
 
 #comments-list {
     align-items: center;
+}
+
+#comment-name-data {
+    padding-bottom: 5px;
 }
