@@ -116,8 +116,33 @@ function Price () {
                                 )}
                             </div>
                     </div>
-                    
-                    
+                    <h2 className="price-page-title">Subscription Fees</h2>
+                    <div className="price-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tier</th>
+                                    <th>Length</th>
+                                    <th>Price</th>
+                                    <th>Characters / Server</th>
+                                    <th>Characters / Data Center</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {fees.subscription.map((subscription) => (
+                                    subscription.subLength.map((length, index) => (
+                                        <tr key={subscription.name}>
+                                            <td>{subscription.tier}</td>
+                                            <td>{length}</td>
+                                            <td>{subscription.price[index]}</td>
+                                            <td>{subscription.charPerSrvr}</td>
+                                            <td>{subscription.charPerDC}</td>
+                                        </tr>
+                                    ))
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
                     
                 </div>
                 
