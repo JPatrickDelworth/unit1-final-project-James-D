@@ -82,10 +82,12 @@ const sampleComments = [
 
     return (
         <div id="about-page">
-            <LogoContainer />
+            <div className="logo-container">
+                <LogoContainer id="logo" />
+            </div>
             <div id="about-info-container">
                 <div id="about-title-container">
-                    <div id="about-title">About Me</div>
+                    <h1 id="about-title">About Me</h1>
                 </div>
                 <div id="about-text-container">
                     <div id="about-text">{aboutMe}</div>
@@ -93,7 +95,7 @@ const sampleComments = [
             </div>
             <div id="form-box-container">
                 <div id="submission-form-title-container">
-                    <div id="submission-form-title">Visitor Reply Submission Form</div>
+                    <h2 id="submission-form-title">Visitor Reply Submission Form</h2>
                 </div>
                 <div id="form-container">
                     <form className="form" onSubmit={handleSubmit}>
@@ -147,7 +149,7 @@ const sampleComments = [
                 </div>
             </div>
             <div id="comment-container">
-                <div id="comments-title">Visitor Comments</div>
+                <h2 id="comments-title">Visitor Comments</h2>
                 <div id="comments-list">
                     {comments.map((comment, index) => (
                         <div className="comment-card" key={index}>

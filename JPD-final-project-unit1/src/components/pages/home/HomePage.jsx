@@ -9,7 +9,9 @@ function HomePage() {
 
     return (
         <div id="home-page">
-            <LogoContainer />
+            <div className="logo-container">
+                <LogoContainer id="logo" />
+            </div>
             <div id="overview" className="hook-text">
                 <p className="hook">{hook.gameplay}</p>
             </div>

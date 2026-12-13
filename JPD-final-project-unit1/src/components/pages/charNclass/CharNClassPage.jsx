@@ -15,7 +15,9 @@ function CharNClassPage() {
 
     return (
         <div id="charNclass-page">
-            <LogoContainer />
+            <div className="logo-container">
+                <LogoContainer id="logo" />
+            </div>
             <div id="race-container">
                 <h1>Playable Races</h1>
                 <div id="all-races-container">

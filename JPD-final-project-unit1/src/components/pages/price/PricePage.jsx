@@ -7,7 +7,9 @@ function PricePage() {
 
     return (
         <div id="price-page">
-            <LogoContainer />
+            <div className="logo-container">
+                <LogoContainer id="logo" />
+            </div>
             <div id="free-v-sub-comparison-container">
                 <div id="fVp-comparison-table">
                     [FREE V SUB COMPARISON TABLE PLACEHOLDER]
