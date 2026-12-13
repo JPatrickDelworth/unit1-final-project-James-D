@@ -1,0 +1,56 @@
+#bg-container {
+   position: absolute;
+   display: flex;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   z-index: 0;
+}
+
+#bg-container img {
+    width: 100%;
+    height: 100%;
+    object-position: right;
+    object-fit:scale-down;
+    opacity: 0.5;
+}
+
+#job-info {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    
+}
+
+#job-title {
+    font-family: "Noto Serif";
+}
+
+#job-stats {
+    text-align: left;
+    width: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+    border-radius: 12px;
+    border: none;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    padding-left: 10px; 
+    
+}
+
+.job-points {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: .7;
+    
+}
+
+#job-description {
+    font-size: 18px;
+    padding-top: 2%;
+    font-weight: 400;
+    text-align: justify;
+    white-space: pre-line;
+    
+}

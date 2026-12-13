@@ -3,3 +3,102 @@
     flex-direction: column;
     align-items: center;
 }
+
+#race-container {
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#all-races-container {
+    display: flex;
+}
+
+#race-choice-container {
+    display: flex;
+    flex-direction: column;
+    padding-right: 40px;
+    justify-content: center;
+}
+
+#race-info-container {
+    display: flex;
+    white-space: pre-line;
+    text-align: justify;
+    justify-content: stretch;
+    height: 800px;
+    width: 1000px;
+    overflow: hidden;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+    
+}
+
+.race-button {
+    height: 75px;
+    width: 85px;
+    margin-bottom: 24%;
+    border-radius: 12px;
+    border: 1px solid;
+    justify-content: center;
+    background-color: white;
+    border: none;
+    font-family: "Noto Serif";
+    font-weight: 600;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .45)
+}
+
+#class-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.class-row {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+}
+
+.job-button {
+    height: 75px;
+    width: 85px;
+    border-radius: 12px;
+    border: 1px solid;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+    background: white;
+    border: none;
+    margin: 10px;
+
+}
+
+.popup-overlay {
+    position:fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    
+    
+}
+
+#job-card {
+    width: 70%;
+    max-width: 900px;
+    background-color: white;
+    box-shadow: 5px 4px 8px rgba(0,0,0, .5);
+    padding: 1.5%;
+    border-radius: 12px;
+    margin: 5% 5% 20%;
+    line-height: 26px;
+    height: 43%;
+    max-height: 700px;
+    position: relative;
+    overflow: hidden;
+
+}

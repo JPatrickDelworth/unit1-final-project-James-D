@@ -1,0 +1,132 @@
+#char-card {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
+    
+}
+
+#char-card h1 {
+    padding: 0px;
+    margin: 0px;
+}
+
+#char-card h2 {
+    padding: 0px;
+    margin: 0px
+}
+
+#content-container {
+    display: flex;
+    flex: 2;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Noto Sans";
+    padding: 2%;
+    line-height: 1.4;
+}
+
+#race-name {
+    width: 30%;
+    font-family: "Noto Serif";
+    text-align: center;
+}
+
+.content-orientation {
+    text-align: left;
+    width: 100%
+}
+
+#clan-container {
+    text-align: center;
+    width: 100%;
+    
+}
+
+#clans {
+    display: flex;
+    justify-content: center;
+}
+
+#clan-title {
+    font-family: "Noto Serif";
+
+}
+
+.clan {
+    
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-bottom: 3%;
+    font-size: 20px;
+    border-radius: 8px;
+    padding-bottom: 5px;
+    padding-top: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-family: "Noto Sans";
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+ 
+}
+
+
+.photo {
+    
+    display: flex;
+    flex: 2;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 1%;
+    padding-right: 2%;
+    
+}
+
+.photo img {
+    height: 100%;
+    width: 100%;
+    
+    object-fit: contain;
+}
+
+.info {
+    font-size: 18px;
+}
+
+@media (max-width: 1000px) {
+    #char-card{
+        display: flex;
+        flex-direction: column-reverse;
+        height: auto;
+    }
+
+
+    #char-card,
+    #content-container,
+    #char-main{
+        height:auto;
+        min-height: 0;
+    }
+
+}
+
+@media (max-width: 700px) {
+    #char-card{
+        display:flex;
+        flex-direction: column-reverse;
+        height: auto;
+    }
+
+    #char-card,
+    #content-container,
+    #char-main{
+        height:auto;
+        min-height: 0;
+    }
+
+    .photo img{
+        max-width: 100%;
+        height: auto;
+    }
+}
