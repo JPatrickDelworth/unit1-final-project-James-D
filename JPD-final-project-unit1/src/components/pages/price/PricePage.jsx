@@ -1,6 +1,8 @@
 import LogoContainer from "../../layout/LogoContainer.jsx"
+import { useState } from 'react'
 import { fees } from '../../data/fees.js'
 import { subcomp } from '../../data/freeVPaid.js'
+import { dataRegions } from '../../data/datacenters.js'
 import './PricePage.css'
 
 
@@ -20,7 +22,9 @@ function Price () {
         }
         return value;
     }
-
+    const regions = Object.values(dataRegions);
+    const [showUpgradePopup, setShowUpgradePopup] = useState(false);
+    const [selectedRegion, setSelectedRegion] = useState(dataRegions.na);
 
     return (
         <div id="price-page">
@@ -59,25 +63,58 @@ function Price () {
                 <div id="fees-container">
                     <h2 className="price-page-title"> Game Editions</h2>
                     <div className="price-card">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Edition</th>
-                                    <th>Price</th>
-                                    <th>Includes</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {fees.gameCost.map((game) => (
-                                    <tr key={game.name}>
-                                        <td>{game.name}</td>
-                                        <td>{game.price}</td>
-                                        <td>{game.contains}</td>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Edition</th>
+                                        <th>Price</th>
+                                        <th>Includes</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                        
+                                </thead>
+                                <tbody>
+                                    {fees.gameCost.map((game) => (
+                                        <tr key={game.name}>
+                                            <td>{game.name}</td>
+                                            <td>{game.price}</td>
+                                            <td>{game.contains}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                            <div id="upgrade-note-container">
+                                <p id="upgrade-note">{fees.upgrade.note}</p>
+                                <button id="upgrade-btn" onClick={() => setShowUpgradePopup(true)}> View Collector's Edition Upgrades</button>
+                                { showUpgradePopup && (
+                                    <div className="popup-overlay" onClick={() => setShowUpgradePopup(false)}>
+                                        <div id="upgrade-popup" onClick={(event) => event.stopPropagation()}>
+                                            <div id="upgrade-title-container">
+                                                <h3 className="price-page-title">Collector's Edition Digital Upgrades</h3>
+                                                <h5 id="upgrade-subtitle">Purchasing The Complete Collector's Edition Includes All The Below Upgrades</h5>
+                                            </div>
+                                                {fees.upgrade.editions.map((upgrade) => (
+                                                    <div className="upgrade-card" key={upgrade.name}>
+                                                        <div className="upgrade-header">
+                                                            <h4 className="upgrade-title">{upgrade.name}</h4>
+                                                            <span className="price-badge">{upgrade.price}</span>
+                                                        </div>
+                                                        
+                                                        
+                                                        <p className="upgrade-points"><strong>Includes:</strong></p>
+                                                        <ul className="upgrade-points">
+                                                            {upgrade.contains.map((item) => (
+                                                                <li key={item}>{item}</li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
+                                                ))}
+                                            <div id="close-btn-container">
+
+                                                <button id="close-btn" onClick={() => setShowUpgradePopup(false)}>Close</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
                     </div>
                     
                     

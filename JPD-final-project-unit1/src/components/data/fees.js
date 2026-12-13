@@ -78,6 +78,11 @@ export const fees = {
                 name: "Dawntrail Collector's Edition Digital Upgrade",
                 price: "$19.99",
                 contains: ["Ark Mount", "Wind-Up Garnet Minion", "Chocobo Brush"]
+            },
+            {
+                name: "Evercold Collector's Edition Digital Upgrade",
+                price: "$19.99",
+                contains: ["Valhallar Odin Mount", "Entreat Crystal Emote", "Crystal Skyltborg"]
             }
         ]
     },
