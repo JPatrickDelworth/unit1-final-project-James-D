@@ -143,7 +143,24 @@ function Price () {
                             </tbody>
                         </table>
                     </div>
-                    
+                    <h2 className="price-page-title">Services</h2>
+                    <div id="services-container">
+                        {fees.services.map((service) => (
+                            <div className="service-card" key={service.name}>
+
+                                <div className="service-header">
+                                <h4 className="service-title">{service.name}</h4>
+                                <span className='price-badge'>{service.price}</span>
+                                </div>
+                                <p className="service-description">{service.description}</p>
+                            </div>
+                        ))}
+                        <div className="services-note-container">
+                            <p className="service-blurb">* Free of charge if transferring to a Preferred+ World or if transferring from a Congested World to a Preferred World</p>
+                            <p className="service-blurb">** Per retainer per month</p>
+                            <p className="service-blurb">*** Per month</p>
+                        </div>
+                    </div>
                 </div>
                 
                 
