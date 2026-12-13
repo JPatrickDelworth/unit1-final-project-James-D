@@ -1,0 +1,76 @@
+.expansion-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 200px;
+    height: 600px;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .3s;
+    padding: 8px;
+    background: white;
+    position: relative;
+
+}
+
+.expansion-card.expanded {
+    width: 400px;
+    height: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 2%;
+    margin: 4%;
+}
+
+.collapsed-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    height: auto;
+    object-fit:contain;
+    transform: translate(-50%, -50%)rotate(90deg);
+}
+
+.expanded-logo {
+    width: 320px;
+    margin-bottom: 10px;
+}
+
+.expansion-card:hover {
+    transform: scale(1.05);
+}
+
+.expansion-details-container {
+    
+    display: flex;
+    flex-direction: column;
+}
+
+.expansion-details {
+    font-size: 18px;
+    line-height: .2;
+}
+
+.expansion-jobs {
+    font-size: 18px;
+    padding: 0;
+    margin-top: .5%;
+}
+
+.expansion-overview-details {
+    font-size: 18px;
+    padding-top: 0;
+}
+
+.expansion-overview-heading {
+    display: flex;
+    margin-top: 8%;
+    font-size: 22px;
+    padding-top: 0;
+    justify-content: center;
+}
+
