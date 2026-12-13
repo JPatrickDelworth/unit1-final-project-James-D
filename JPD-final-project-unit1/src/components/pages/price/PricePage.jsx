@@ -83,7 +83,7 @@ function Price () {
                             </table>
                             <div id="upgrade-note-container">
                                 <p id="upgrade-note">{fees.upgrade.note}</p>
-                                <button id="upgrade-btn" onClick={() => setShowUpgradePopup(true)}> View Collector's Edition Upgrades</button>
+                                <button id="upgrade-btn" onClick={() => setShowUpgradePopup(true)}> <strong>View Collector's Edition Upgrades</strong></button>
                                 { showUpgradePopup && (
                                     <div className="popup-overlay" onClick={() => setShowUpgradePopup(false)}>
                                         <div id="upgrade-popup" onClick={(event) => event.stopPropagation()}>
@@ -107,10 +107,6 @@ function Price () {
                                                         </ul>
                                                     </div>
                                                 ))}
-                                            <div id="close-btn-container">
-
-                                                <button id="close-btn" onClick={() => setShowUpgradePopup(false)}>Close</button>
-                                            </div>
                                         </div>
                                     </div>
                                 )}
@@ -162,8 +158,39 @@ function Price () {
                         </div>
                     </div>
                 </div>
-                
-                
+                <div id="region-container">
+                    <h2 className="price-page-title">Data Centers</h2>
+                    <div id="region-button-container">
+                        {
+                            regions.map((region) => (
+                                <button className="region-button" key={region.region} onClick={() => setSelectedRegion(region)}>
+                                    <strong>{region.region}</strong>
+                                </button>
+                            ))
+                        }
+
+                    </div>
+                </div>
+                <div id="server-container">
+                    {
+                        selectedRegion.datacenter.map((datacenter) => (
+                           <div key={datacenter.name} className="datacenter-card">
+
+                                <h2 className="datacenter-title">{datacenter.name}</h2>
+                                
+                                <div className="world-list">
+                                    {
+                                        datacenter.worlds.map ((world) => (
+                                            <p key={world} className="world-name">
+                                                {world}
+                                            </p>
+                                        ))
+                                    }
+                                </div>
+                            </div>
+                        ))
+                    }  
+                </div>
             </div>
         </div>
     );
