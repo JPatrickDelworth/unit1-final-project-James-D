@@ -14,22 +14,24 @@ function ExpansionCard ({ expansion, expanded, onClick }) {
                 />
             </div>
 
-            {expanded && (
-                <div className="expansion-overall">
-                    <div className="expansion-details-container">
-                        <p className="expansion-details"><strong>Release:</strong>{expansion.release}</p>
-                        <p className="expansion-details"><strong>Level Cap:</strong>{expansion.maxLvl}</p>
+            
+                <div className={`expansion-overall ${expanded ? "visible" : ""}`}>
+                    <div className="expansion-inner">
+                        <div className="expansion-details-container">
+                            <p className="expansion-details"><strong>Release:</strong>{expansion.release}</p>
+                            <p className="expansion-details"><strong>Level Cap:</strong>{expansion.maxLvl}</p>
 
-                        <div className="expansion-jobs">
-                            <p className="expansion-jobs"><strong>Jobs:</strong> {expansion.addedJobs.join(", ")}</p>
+                            <div className="expansion-jobs">
+                                <p className="expansion-jobs"><strong>Jobs:</strong> {expansion.addedJobs.join(", ")}</p>
+                            </div>
                         </div>
-                    </div>
 
-                        <h3 className="expansion-overview-heading">Overview</h3>
-                        <p className="expansion-overview-details">{expansion.personalDescription}</p>
+                            <h3 className="expansion-overview-heading">Overview</h3>
+                            <p className="expansion-overview-details">{expansion.personalDescription}</p>
+                    </div>
                 </div>
                     
-            )}
+            
         </div>
     )
 }

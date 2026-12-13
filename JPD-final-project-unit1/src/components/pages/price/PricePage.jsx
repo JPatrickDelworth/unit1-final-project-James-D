@@ -1,49 +1,62 @@
-import LogoContainer from "../../layout/LogoContainer"
+import LogoContainer from "../../layout/LogoContainer.jsx"
+import { subcomp } from '../../data/freeVPaid.js'
+
 import './PricePage.css'
 
 
 
-function PricePage() {
+function Price () {
+    const renderValue = (value) => {
+        if(typeof value === "boolean") {
+            return value ? (
+               <span className="checkmark">✔</span> 
+            ) : (
+                <span className="x-mark">✖</span>
+            );
+        }
+
+        if(Array.isArray(value)) {
+          return value.join(", ")
+        }
+        return value;
+    }
+    
 
     return (
         <div id="price-page">
-            <div className="logo-container">
-                <LogoContainer id="logo" />
-            </div>
+            <LogoContainer />
             <div id="free-v-sub-comparison-container">
                 <div id="fVp-comparison-table">
-                    [FREE V SUB COMPARISON TABLE PLACEHOLDER]
-                </div>
-            </div>
-            <div id="fees-container">
-                <div id="fees-table">
-                    [FEES TABLE PLACEHOLDER]
-                </div>
-            </div>
-            <div id="server-info-container">
-                <div id="region-selection-container">
-                    [REGION SELECTION PLACEHOLDER]
-                </div>
-                <div id="server-container">
-                    <div id="NA-servers">
-                        [NORTH AMERICA SERVER PLACEHOLDER]
+                    <h2 className="price-page-title">Free Trial vs Paid Subscription</h2>
+                    <div id="comp-card-container">
+                        {Object.entries(subcomp).map(([category, features]) => (
+                            <div className="price-card" key={category}><h3 id="category-title">{category}</h3>
+                                <div className="comparison-header">
+                                    <span>Feature</span>
+                                    <span className= "free-v-paid">Free Trial</span>
+                                    <span className= "free-v-paid">Subscription</span>
+                                </div>
+                                {
+                                    features.map((item) => (
+                                        <div className="comparison-row" key={item.feature}>
+                                            <span>{item.feature}</span>
+                                            <span className= "free-v-paid">{renderValue(item.free)}</span>
+                                            <span className="free-v-paid">{renderValue(item.paid)}</span>
+                                        </div>
+                                    ))
+                                }
+                            </div>
+                        ))}
                     </div>
-                    <div id="EU-servers">
-                        [EUROPE SERVER PLACEHOLDER]
-                    </div>
-                    <div id="OC-servers">
-                        [OCEANIA SERVERR PLACEHOLDER]
-                    </div>
-                    <div id="JP-servers">
-                        [JAPAN SERVER PLACEHOLDER]
-                    </div>
+                    
+
                 </div>
+                
+                
+                
             </div>
         </div>
     );
-
-
 }
 
-
-export default PricePage;
+export default Price;

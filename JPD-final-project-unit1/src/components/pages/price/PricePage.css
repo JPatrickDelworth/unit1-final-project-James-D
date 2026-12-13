@@ -3,3 +3,69 @@
     flex-direction: column;
     align-items: center;
 }
+
+#free-v-sub-comparison-container {
+    display:flex;
+    flex-direction: column;
+    gap: 4rem;
+    align-items: center;
+    align-content: center;
+    justify-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+.price-page-title {
+    text-align: center;
+    font-family: "Noto Serif";
+    padding-top: 4%;
+}
+
+#category-title {
+    font-family: "Noto Sans";
+    text-transform: capitalize;
+}
+
+#comp-card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.comparison-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    font-weight: bold;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: .5rem;
+    margin-bottom: 1rem;
+}
+
+.comparison-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 0.5rem 0;
+   
+    font-family: "Noto Sans";
+}
+
+.checkmark {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.x-mark {
+    color: #c62828;
+    font-weight: bold;
+}
+
+.free-v-paid {
+    text-align:center;
+}
+
+
+
+
+
+
+

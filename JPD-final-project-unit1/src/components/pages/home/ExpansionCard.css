@@ -1,28 +1,58 @@
 .expansion-card {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    
     width: 200px;
     height: 600px;
+    
     border: none;
     box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
     border-radius: 12px;
+
     cursor: pointer;
     overflow: hidden;
-    transition: transform .3s;
     padding: 8px;
     background: white;
     position: relative;
+
+    transition:
+        width .4s ease,
+        padding .4s ease;
 
 }
 
 .expansion-card.expanded {
     width: 400px;
-    height: auto;
-    flex-direction: column;
-    justify-content: flex-start;
+    height: 600px;
     padding: 2%;
+    justify-content: flex-start;
     margin: 4%;
+    
+}
+
+.expansion-overall {
+    width: 100%;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+        grid-template-rows .4s ease,
+        opacity .3s ease;
+}
+
+.expansion-overall.visible {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.expansion-inner {
+    min-height: 0;
+    width: 100%;
+    overflow-wrap: break-word;
+    overflow: hidden;
 }
 
 .collapsed-logo {
@@ -36,7 +66,10 @@
 }
 
 .expanded-logo {
-    width: 320px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     margin-bottom: 10px;
 }
 
@@ -51,8 +84,9 @@
 }
 
 .expansion-details {
-    font-size: 18px;
-    line-height: .2;
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 5px 0;
 }
 
 .expansion-jobs {
