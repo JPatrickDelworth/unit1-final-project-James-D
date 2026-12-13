@@ -49,7 +49,13 @@
     font-family: "Noto Serif";
     font-weight: 600;
     border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .45)
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+    transition: transform .3s;
+    cursor: pointer;
+}
+
+.race-button:hover {
+    transform: scale(1.1);
 }
 
 #class-container {
@@ -75,7 +81,13 @@
     background: white;
     border: none;
     margin: 10px;
+    transition: transform .3s;
+    cursor: pointer;
 
+}
+
+.job-button:hover {
+    transform: scale(1.1);
 }
 
 .popup-overlay {
