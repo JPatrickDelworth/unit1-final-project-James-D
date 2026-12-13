@@ -46,11 +46,25 @@
     border: 2px solid;
 }
 
+#expansion-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#expansion-container h1 {
+    margin: 0px;
+    padding: 0px;
+    margin-top: 50px;
+}
+
 #expansion-card-container {
     display:flex;
     justify-content: center;
-    padding: 2rem;
-    margin-top: 3%;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 5rem;
+    margin-top: 1%;
     align-items: flex-start;
     align-content: center;
 }

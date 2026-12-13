@@ -24,8 +24,11 @@ function HomePage() {
             <div className="gallery-container">
                 <Gallery />
             </div>
-            <div id="expansion-card-container">
-                <ExpansionSection />
+            <div id="expansion-container">
+                    <h1>Expansions</h1>
+                <div id="expansion-card-container">
+                    <ExpansionSection />
+                </div>
             </div>
 
         </div>

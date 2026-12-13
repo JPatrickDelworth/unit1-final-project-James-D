@@ -19,7 +19,8 @@
 
     transition:
         width .4s ease,
-        padding .4s ease;
+        padding .4s ease,
+        0.3s;
 
 }
 
