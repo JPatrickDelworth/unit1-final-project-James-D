@@ -1,6 +1,6 @@
 import LogoContainer from "../../layout/LogoContainer.jsx"
+import { fees } from '../../data/fees.js'
 import { subcomp } from '../../data/freeVPaid.js'
-
 import './PricePage.css'
 
 
@@ -20,7 +20,7 @@ function Price () {
         }
         return value;
     }
-    
+
 
     return (
         <div id="price-page">
@@ -48,10 +48,41 @@ function Price () {
                             </div>
                         ))}
                     </div>
-                    
+                    <div id="alignment-container">
+                        <div className="services-note-container">
+                            <p className="service-blurb">*Max depends on subscription plan</p>
+                            <p className="service-blurb">**Per character and per retainer</p>
+                        </div>
+                    </div>
 
                 </div>
-                
+                <div id="fees-container">
+                    <h2 className="price-page-title"> Game Editions</h2>
+                    <div className="price-card">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Edition</th>
+                                    <th>Price</th>
+                                    <th>Includes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {fees.gameCost.map((game) => (
+                                    <tr key={game.name}>
+                                        <td>{game.name}</td>
+                                        <td>{game.price}</td>
+                                        <td>{game.contains}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                        
+                    </div>
+                    
+                    
+                    
+                </div>
                 
                 
             </div>

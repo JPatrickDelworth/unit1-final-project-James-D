@@ -21,6 +21,22 @@
     padding-top: 4%;
 }
 
+
+#fVp-comparison-table {
+    box-shadow: 0 2px 6px rgba(0,0,0,.35);
+    border-radius: 30px;
+    width: 72%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-left: 3%;
+    padding-right: 3%;
+    padding-bottom: 1.4%;
+  
+    
+}
+
 #category-title {
     font-family: "Noto Sans";
     text-transform: capitalize;
@@ -63,9 +79,51 @@
     text-align:center;
 }
 
+#alignment-container {
+    width: 100%;
+}
+
+#fees-container {
+    width: 72%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,.35);;
+    border-radius: 30px;
+    padding-left: 3%;
+    padding-right: 3%;
+    padding-bottom: 1.5%;
+
+}
+
+.price-card {
+    border-radius: 30px;
+    padding: 1%;
+    width: 100%;
+    box-shadow: 0 2px 6px rgba(0,0,0,.35);
+
+}
+
+.price-card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Noto Sans";
+}
+
+.price-card th {
+    padding: 14px 12px;
+    border-bottom: 1px solid #afafaf;
+}
 
 
+.price-card td {
+    padding: 14px 12px;
+    
+}
 
-
+.price-card th {
+    text-align: left;
+}
 
 
