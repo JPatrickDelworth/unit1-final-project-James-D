@@ -27,12 +27,12 @@ function Price () {
     const [selectedRegion, setSelectedRegion] = useState(dataRegions.na);
 
     return (
-        <div id="price-page">
+        <main id="price-page">
             <div className="logo-container">
                 <LogoContainer />
             </div>
-            <div id="free-v-sub-comparison-container">
-                <div id="fVp-comparison-table">
+            <section id="free-v-sub-comparison-container">
+                <section id="fVp-comparison-table">
                     <h1 className="price-page-title">Free Trial vs Paid Subscription</h1>
                     <div id="comp-card-container">
                         {Object.entries(subcomp).map(([category, features]) => (
@@ -61,8 +61,8 @@ function Price () {
                         </div>
                     </div>
 
-                </div>
-                <div id="fees-container">
+                </section>
+                <section id="fees-container">
                     <h1 className="price-page-title"> Game Editions</h1>
                     <div className="price-card">
                             <table>
@@ -162,8 +162,8 @@ function Price () {
                             <p className="service-blurb">*** Per month</p>
                         </div>
                     </div>
-                </div>
-                <div id="region-container">
+                </section>
+                <section id="region-container">
                     <h1 className="price-page-title">Data Centers</h1>
                     <div id="region-button-container">
                         {
@@ -175,8 +175,8 @@ function Price () {
                         }
 
                     </div>
-                </div>
-                <div id="server-container">
+                </section>
+                <section id="server-container">
                     {
                         selectedRegion.datacenter.map((datacenter) => (
                            <div key={datacenter.name} className="datacenter-card">
@@ -195,9 +195,9 @@ function Price () {
                             </div>
                         ))
                     }  
-                </div>
-            </div>
-        </div>
+                </section>
+            </section>
+        </main>
     );
 }
 

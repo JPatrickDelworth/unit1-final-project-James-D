@@ -7,13 +7,13 @@ function Header () {
     const navigate = useNavigate();
 
     return (
-        <div id="header" className="HF-container">
-            <div className="button-container">
+        <header id="header" className="HF-container">
+            <nav className="button-container" aria-label="Main navigation">
                 <button onClick={() => navigate("/")} className="header-button">Home</button>
                 <button onClick={() => navigate("/char")} className="header-button">Races & Jobs</button>
                 <button onClick={() => navigate("/price")} className="header-button">Price & Fees</button>
-            </div>
-        </div>
+            </nav>
+        </header>
     )
 
 

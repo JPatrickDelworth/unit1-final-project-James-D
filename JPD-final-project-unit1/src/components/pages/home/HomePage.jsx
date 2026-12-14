@@ -8,30 +8,30 @@ import './HomePage.css'
 function HomePage() {
 
     return (
-        <div id="home-page">
+        <main id="home-page">
             <div className="logo-container">
                 <LogoContainer />
             </div>
-            <div id="overview" className="hook-text">
+            <section id="overview" className="hook-text">
                 <p className="hook">{hook.gameplay}</p>
-            </div>
+            </section>
             <div id="img-hook">
                 <img src={plotHook} id="personal-image" alt="Schelt Adalweise" />
             </div>
-            <div id="plot-hook" className="hook-text">
+            <section id="plot-hook" className="hook-text">
                 <p className="hook">{hook.plot}</p>
-            </div>
+            </section>
             <div className="gallery-container">
                 <Gallery />
             </div>
-            <div id="expansion-container">
+            <section id="expansion-container">
                     <h1>Base Game and Expansions</h1>
                 <div id="expansion-card-container">
                     <ExpansionSection />
                 </div>
-            </div>
+            </section>
 
-        </div>
+        </main>
     );
 
 

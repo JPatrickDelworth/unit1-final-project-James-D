@@ -14,11 +14,11 @@ function CharNClassPage() {
     const combatJobs = [...jobs.mainJobs, ...jobs.limitedJobs];
 
     return (
-        <div id="charNclass-page">
+        <main id="charNclass-page">
             <div className="logo-container">
                 <LogoContainer />
             </div>
-            <div id="race-container">
+            <section id="race-container">
                 <h1>Playable Races</h1>
                 <div id="all-races-container">
                     <div id="race-choice-container">
@@ -38,8 +38,8 @@ function CharNClassPage() {
                         <CharCard character={selectedRace}/>
                     </div>
                 </div>
-            </div>
-            <div id="class-container">
+            </section>
+            <section id="class-container">
                 <h1 id="job-title">Jobs</h1>
                 <div id="classes">
                     {
@@ -66,9 +66,9 @@ function CharNClassPage() {
                         </button>
                     ))}
                 </div>
-            </div>
+            </section>
 
-        </div>
+        </main>
     );
 
 

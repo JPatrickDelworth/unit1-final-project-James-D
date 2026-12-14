@@ -93,19 +93,19 @@ function AboutPage() {
     }
 
     return (
-        <div id="about-page">
+        <main id="about-page">
             <div className="logo-container">
                 <LogoContainer />
             </div>
-            <div id="about-info-container">
+            <section id="about-info-container">
                 <div id="about-title-container">
                     <h1 id="about-title">About Me</h1>
                 </div>
                 <div id="about-text-container">
                     <div id="about-text">{aboutMe}</div>
                 </div>
-            </div>
-            <div id="form-box-container">
+            </section>
+            <section id="form-box-container">
                 <div id="submission-form-title-container">
                     <h2 id="submission-form-title">Visitor Reply Submission Form</h2>
                 </div>
@@ -176,8 +176,8 @@ function AboutPage() {
                         </div>
                     )}
                 </div>
-            </div>
-            <div id="comment-container">
+            </section>
+            <section id="comment-container">
                 <h2 id="comments-title">Visitor Comments</h2>
                 <div id="comments-list">
                     {comments.slice(0, maxComments).map((comment, index) => (
@@ -190,9 +190,9 @@ function AboutPage() {
                         </div>
                     ))}                    
                 </div>
-            </div>
+            </section>
 
-        </div>
+        </main>
     );
 
 
