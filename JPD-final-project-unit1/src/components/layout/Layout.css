@@ -4,15 +4,37 @@
     display: flex;
     flex-direction: row;
     justify-content: right;
-    border: none;
+    border: 1px solid var(--button-border);
     border-radius: 12px;
     padding: 35px;
+    background: linear-gradient(135deg, #0b1320, #142033);
     box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
+
+#header {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-title {
+    margin: 0;
+    color: var(--button-text);
+    font-family: "Cinzel", serif;
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: .02em;
+    text-align: left;
+}
+
+
 
 #footer {
     display: flex;
     justify-content: center;
+}
+
+#copyright-container {
+    color: var(--button-text);
 }
 
 .button-container {
@@ -25,27 +47,35 @@
     margin-left: 10px;
     margin-right: 10px;
     width: 120px;
-    height: 25px;
+    height: 36px;
     box-sizing: border-box;
     white-space: nowrap;
-    background: white;
-    border: none;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
-    transition: var(--transition-standard);
-    cursor: pointer;
-}
-
-.header-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
 }
 
 /* FFXIV Logo */
 
 #logo-container {
+    position: relative;
     display: flex;
     height: 180px;
+    isolation: isolate;
+}
+
+#logo-container::before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 500px;
+    height: 100%;
+    background: radial-gradient(
+        circle,
+        rgba(201, 168, 106, .32),
+        rgba(47, 73, 99, .18) 45%,
+        transparent 72%
+    );
+    content: "";
+    transform: translateX(-50%);
+    z-index: -1;
 }
 
 #logo {
@@ -55,10 +85,6 @@
 
 /* Image Gallery */
 
-#gallery {
-    align-items: center;
-}
-
 .gallery-box {
     display: flex;
     justify-content: center;
@@ -67,8 +93,14 @@
     margin: 20px;
 }
 
+.gallery-loading {
+    min-height: 150px;
+    color: var(--muted-text);
+}
+
 .gallery-window {
     max-width: 1575px;
+    padding: 8px;
     margin: 0 auto;
     overflow: hidden;
 }
@@ -76,7 +108,8 @@
 .gallery-row {
     display: flex;
     gap: 15px;
-    transition: transform .4s ease;
+    transition: transform .45s ease-out;
+    will-change: transform;
 }
 
 .gallery-row img {
@@ -85,6 +118,14 @@
     object-fit: cover;
     border-radius: 12px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.gallery-row img:hover {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
+    transform: scale(1.04);
 }
 
 .gallery-btn {
@@ -94,6 +135,7 @@
     border: none;
     border-radius: 50%;
     background: none;
+    color: var(--button-border);
     font-size: 24px;
     cursor: pointer;
     transition: transform 0.2s;
@@ -137,7 +179,7 @@
     top: 50%;
     transform: translateY(-50%);
     background: none;
-    color: white;
+    color: var(--button-border);
     border: none;
     font-size: 2rem;
     padding: 10px 15px;
@@ -195,6 +237,11 @@
         width: 95px;
         font-size: .9rem;
         margin: 5px;
+    }
+
+    .site-title {
+        font-size: 1.5rem;
+        text-align: center;
     }
 
     #logo-container {

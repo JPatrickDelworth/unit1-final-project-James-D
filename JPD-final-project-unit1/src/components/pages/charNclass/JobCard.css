@@ -27,24 +27,43 @@
 }
 
 #job-stats {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
     width: 52%;
     padding: 1px 0 1px 10px;
     border: none;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    border-left: 2px solid rgba(201, 168, 106, .6);
     text-align: left;
 }
 
 .job-points {
+    display: flex;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: 1.25rem;
+    margin: 0;
     font-size: 19px;
     font-weight: 500;
-    line-height: .7;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.job-points b {
+    flex: 0 0 105px;
+}
+
+#description-container {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(201, 168, 106, .6);
 }
 
 #job-description {
-    padding-top: 2%;
+    margin: 0;
     font-size: 18px;
     font-weight: 400;
+    line-height: 1.5;
     text-align: justify;
     white-space: pre-line;
 }
@@ -60,5 +79,9 @@
     .job-points,
     #job-description {
         font-size: 16px;
+    }
+
+    .job-points {
+        line-height: 1.4;
     }
 }

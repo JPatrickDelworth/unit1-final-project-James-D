@@ -12,20 +12,22 @@ function HomePage() {
             <div className="logo-container">
                 <LogoContainer />
             </div>
-            <section id="overview" className="hook-text">
-                <p className="hook">{hook.gameplay}</p>
+            <section id="overview">
+                <p className="hook card-style">{hook.gameplay}</p>
             </section>
             <div id="img-hook">
                 <img src={plotHook} id="personal-image" alt="Schelt Adalweise" />
             </div>
-            <section id="plot-hook" className="hook-text">
-                <p className="hook">{hook.plot}</p>
+            <section id="plot-hook">
+                <p className="hook card-style">{hook.plot}</p>
             </section>
-            <div className="gallery-container">
+            <div>
                 <Gallery />
             </div>
             <section id="expansion-container">
                     <h1>Base Game and Expansions</h1>
+                <p className="expansion-subtitle">Explore the major expansions that shape the world of Final Fantasy XIV.</p>
+                <div className="expansion-divider" aria-hidden="true"></div>
                 <div id="expansion-card-container">
                     <ExpansionSection />
                 </div>

@@ -4,6 +4,7 @@ import CharCard from "./CharCard.jsx"
 import { playableRaces } from "../../data/characters.js";
 import { jobs } from '../../data/jobs.js'
 import JobCard from "./JobCard.jsx"
+import Button from "../../ui/Button.jsx"
 import './CharNClass.css'
 
 
@@ -22,48 +23,44 @@ function CharNClassPage() {
                 <h1>Playable Races</h1>
                 <div id="all-races-container">
                     <div id="race-choice-container">
-                        {
-                            playableRaces.map((race) => (
-                                <button
-                                    key={race.name}
-                                    className="race-button"
-                                    onClick={() => setSelectedRace(race)}
-                                >
-                                    {race.name}
-                                </button>
-                            ))
-                        }
+                        {playableRaces.map((race) => (
+                            <Button
+                                key={race.name}
+                                className={`race-button ${selectedRace.name === race.name ? "active" : ""}`}
+                                onClick={() => setSelectedRace(race)}
+                            >
+                                {race.name}
+                            </Button>
+                        ))}
                     </div>
-                    <div id="race-info-container" key={selectedRace.name}>
+                    <div id="race-info-container" className="card-style" key={selectedRace.name}>
                         <CharCard character={selectedRace}/>
                     </div>
                 </div>
             </section>
             <section id="class-container">
-                <h1 id="job-title">Jobs</h1>
-                <div id="classes">
-                    {
-                        showJobCard && (
-                                <div className="popup-overlay" onClick={() => setShowJobCard(false)}>
-                                    <div id="job-card" onClick={(event) => event.stopPropagation()}>
-                                        <JobCard job={selectedJob} />
-                                    </div>
-                                </div>
-                            )
-                    }
+                <h1>Jobs</h1>
+                <div>
+                    {showJobCard && (
+                        <div className="popup-overlay" onClick={() => setShowJobCard(false)}>
+                            <div id="job-card" className="card-style" onClick={(event) => event.stopPropagation()}>
+                                <JobCard job={selectedJob} />
+                            </div>
+                        </div>
+                    )}
                 </div>
                 <div className="class-row">
                     {combatJobs.map((job) => (
-                        <button
+                        <Button
                             key={job.name}
-                            className="job-button"
+                            className={`job-button ${showJobCard && selectedJob.name === job.name ? "active" : ""}`}
                             onClick={() => {
                                 setSelectedJob(job);
                                 setShowJobCard(true);
                             }}
                         >
-                            <img src= {job.icon} alt= {job.main} />
-                        </button>
+                            <img src={job.icon} alt={job.main} />
+                        </Button>
                     ))}
                 </div>
             </section>
