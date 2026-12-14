@@ -6,7 +6,8 @@ import './AboutPage.css'
 
 
 function AboutPage() {
-const sampleComments = [
+    const maxComments = 20;
+    const sampleComments = [
         {
             name: "Heironymus Bosch",
             email: "hgbosch@yesThisIsPurgatory.com",
@@ -37,17 +38,28 @@ const sampleComments = [
         comment: ""
     });
 
+    const [validationMessage, setValidationMessage] = useState("");
+
     useEffect(() => {
         localStorage.setItem("comments", JSON.stringify(comments));
     }, [comments]);
 
     const handleSubmit = (event) => {
         event.preventDefault();
+
+        const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim());
         if (
-            formData.name.trim() === "" || formData.email.trim() === "" || formData.comment.trim() === ""
+            formData.name.trim() === "" || 
+            formData.email.trim() === "" || 
+            formData.comment.trim() === ""
         ) {
+            setValidationMessage("Error. Empty field detected. Please complete all fields before submitting.");
             return;
-        };
+        }
+        if (!emailIsValid) {
+            setValidationMessage("Error. Invalid email. Please enter a valid email address.");
+            return;
+        }
 
         const now = new Date();
 
@@ -98,7 +110,7 @@ const sampleComments = [
                     <h2 id="submission-form-title">Visitor Reply Submission Form</h2>
                 </div>
                 <div id="form-container">
-                    <form className="form" onSubmit={handleSubmit}>
+                    <form className="form" onSubmit={handleSubmit} noValidate>
                         <div id="id-form-container">
                             <input
                                 type="text"
@@ -146,12 +158,29 @@ const sampleComments = [
                         />
                         <input id="submit-button" type="submit" value="Submit" />
                     </form>
+                    {validationMessage !== "" && (
+                        <div 
+                            className="validation-overlay" 
+                            onClick={() => setValidationMessage("")}
+                        >
+                            <div 
+                                className="validation-modal" 
+                                role="dialog" aria-modal="true"
+                                onClick={(event) => event.stopPropagation()}
+                            >
+                                <p>{validationMessage}</p>
+                                <button id="close" onClick={() => setValidationMessage("")}>
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
             <div id="comment-container">
                 <h2 id="comments-title">Visitor Comments</h2>
                 <div id="comments-list">
-                    {comments.map((comment, index) => (
+                    {comments.slice(0, maxComments).map((comment, index) => (
                         <div className="comment-card" key={index}>
                             <div className="comment-header">
                                 <div id="comment-name-data">{comment.name}</div>

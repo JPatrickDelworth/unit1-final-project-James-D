@@ -89,7 +89,8 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 
-#submit-button {
+#submit-button,
+#close {
     width: 100px;
     margin-top: 20px;
     padding: 10px;
@@ -101,7 +102,8 @@
     cursor: pointer;
 }
 
-#submit-button:hover {
+#submit-button:hover,
+#close:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
 }
@@ -151,6 +153,34 @@
     margin: 1rem 0 0;
     line-height: 1.5;
 }
+
+/* Input Validation Modal */
+
+.validation-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, .6);
+    z-index: 10;
+}
+
+.validation-modal {
+    padding: 25px;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    text-align: center;
+}
+
+#close {
+    border-radius: 12px;
+    border: none;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
 
 /* Media Queries */
 
