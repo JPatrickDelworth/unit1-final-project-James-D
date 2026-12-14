@@ -1,0 +1,186 @@
+/* Expansion Card - Base + Expanded */
+
+.expansion-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 200px;
+    height: 600px;
+    padding: 8px;
+    overflow: hidden;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    cursor: pointer;
+    transition:
+        width .6s ease,
+        padding .6s ease,
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.expansion-card.expanded {
+    width: 400px;
+    height: auto;
+    min-height: 600px;
+    padding: 2%;
+    justify-content: flex-start;
+    overflow: visible;
+}
+
+.expansion-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
+}
+
+.expansion-card.expanded:hover {
+    transform: none;
+}
+
+/* Expansion Logos */
+
+.collapsed-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    height: auto;
+    object-fit: contain;
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.expanded-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* Variable Size for Expansion Card */
+
+.expansion-overall {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 100%;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        grid-template-rows .6s ease,
+        opacity .5s ease;
+}
+
+.expansion-overall.visible {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    overflow: visible;
+}
+
+.expansion-inner {
+    width: 100%;
+    min-height: 0;
+    overflow: visible;
+    overflow-wrap: break-word;
+}
+
+/* Expansion Card Text Information */
+
+.expansion-details-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.expansion-details {
+    margin: 5px 0;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.expansion-jobs {
+    margin-top: .5%;
+    padding: 0;
+    font-size: 18px;
+}
+
+.expansion-overview-heading {
+    display: flex;
+    justify-content: center;
+    margin-top: 8%;
+    padding-top: 0;
+    font-size: 22px;
+}
+
+.expansion-overview-details {
+    padding-top: 0;
+    font-size: 18px;
+}
+
+/* Media Queries */
+
+@media (max-width: 1350px) {
+    .expansion-card:not(.expanded) {
+        width: 170px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .expansion-card:not(.expanded) {
+        width: 140px;
+    }
+
+    .expansion-card.expanded {
+        width: 300px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .expansion-card:not(.expanded) {
+        width: 130px;
+    }
+
+    .expansion-card.expanded {
+        width: 280px;
+    }
+}
+
+@media (max-width: 700px) {
+    .expansion-card {
+        width: 110px;
+        height: 220px;
+        box-sizing: border-box;
+    }
+
+    .expansion-card:not(.expanded) .expansion-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .expansion-card:not(.expanded) .collapsed-logo {
+        position: static;
+        width: 90%;
+        transform: none;
+    }
+
+    .expansion-card.expanded {
+        width: 100%;
+        max-width: 400px;
+        box-sizing: border-box;
+    }
+
+    .expansion-card.expanded {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .expansion-card {
+        width: 90px;
+        height: 180px;
+    }
+}

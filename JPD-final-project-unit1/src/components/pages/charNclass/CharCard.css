@@ -1,0 +1,139 @@
+/* General Layout */
+
+#char-card {
+    display: flex;
+    width: 100%;
+    height: auto;
+    min-height: 800px;
+    box-sizing: border-box;
+}
+
+#char-card h2,
+#char-card h3 {
+    margin: 0;
+    padding: 0;
+}
+
+/* Playable Race Information */
+
+#content-container {
+    display: flex;
+    flex: 2;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 2%;
+    box-sizing: border-box;
+    font-family: "Noto Sans";
+    line-height: 1.4;
+}
+
+#race-name {
+    width: 30%;
+    text-align: center;
+}
+
+.content-orientation {
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+}
+
+#clan-container {
+    width: 100%;
+    text-align: center;
+}
+
+#clans {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.clan {
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-bottom: 3%;
+    padding: 5px 10px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    font-size: 20px;
+    font-family: "Noto Sans";
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+/* Playable Race Artwork */
+
+.photo {
+    display: flex;
+    flex: 2;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 1%;
+    padding-right: 2%;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.info {
+    font-size: 18px;
+    overflow-wrap: break-word;
+}
+
+/* Media Queries */
+
+@media (max-width: 1000px) {
+    #char-card,
+    #content-container,
+    #char-main {
+        height: auto;
+        min-height: 0;
+    }
+
+    #char-card {
+        display: flex;
+        flex-direction: column-reverse;
+        height: auto;
+        min-height: 0;
+    }
+
+    #content-container,
+    .photo {
+        flex: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .photo {
+        height: auto;
+    }
+}
+
+@media (max-width: 700px) {
+    #content-container {
+        padding: 15px;
+    }
+
+    .photo img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    #race-name {
+        width: 100%;
+    }
+
+    #clans {
+        flex-wrap: wrap;
+    }
+
+    .clan {
+        margin-left: 5px;
+        margin-right: 5px;
+    }
+}

@@ -1,0 +1,233 @@
+/* General Layout */
+
+#about-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Headings */
+
+#about-title {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+
+#about-text-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+#about-text {
+    display: block;
+    width: 72%;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    line-height: 1.5;
+    text-align: left;
+}
+
+#submission-form-title {
+    align-items: center;
+    padding-top: 20px;
+}
+
+/* Comment Submission Form */
+
+#form-box-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+#form-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    padding: 10px;
+}
+
+#id-form-container {
+    display: flex;
+    padding: 10px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#name,
+#email {
+    width: 400px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+#name {
+    margin-right: 5px;
+}
+
+#email {
+    margin-left: 5px;
+}
+
+#message {
+    width: 800px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+#submit-button,
+#close {
+    width: 100px;
+    margin-top: 20px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    transition: var(--transition-standard);
+    cursor: pointer;
+}
+
+#submit-button:hover,
+#close:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
+}
+
+/* Visitor Comments Section */
+
+#comment-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+#comments-title {
+    align-items: center;
+    padding: 20px;
+}
+
+#comments-list {
+    align-items: center;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.comment-card {
+    padding: 20px 0;
+}
+
+.comment-header {
+    padding-bottom: .5rem;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 1rem;
+}
+
+#comment-name-data {
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+
+#comment-date {
+    color: #666;
+    font-style: italic;
+}
+
+#comment-text-data {
+    margin: 1rem 0 0;
+    line-height: 1.5;
+}
+
+/* Input Validation Modal */
+
+.validation-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, .6);
+    z-index: 10;
+}
+
+.validation-modal {
+    padding: 25px;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    text-align: center;
+}
+
+#close {
+    border-radius: 12px;
+    border: none;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+
+/* Media Queries */
+
+@media (max-width: 1000px) {
+    #about-text {
+        width: 85%;
+    }
+
+    #name,
+    #email {
+        width: 300px;
+    }
+
+    #message {
+        width: 80%;
+    }
+
+    #comments-list {
+        width: 85%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 700px) {
+    #about-text {
+        width: 90%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    #id-form-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    #name,
+    #email,
+    #message {
+        width: 90%;
+        box-sizing: border-box;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    #comments-list {
+        width: 90%;
+        padding: 15px;
+    }
+}

@@ -1,0 +1,64 @@
+/* Job Card Artwork */
+
+#bg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+#bg-container img {
+    width: 100%;
+    height: 100%;
+    object-position: right;
+    object-fit: scale-down;
+    opacity: 0.5;
+}
+
+/* Job Card Text */
+
+#job-info {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+#job-stats {
+    width: 52%;
+    padding: 1px 0 1px 10px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    text-align: left;
+}
+
+.job-points {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: .7;
+}
+
+#job-description {
+    padding-top: 2%;
+    font-size: 18px;
+    font-weight: 400;
+    text-align: justify;
+    white-space: pre-line;
+}
+
+/* Media Queries */
+
+@media (max-width: 700px) {
+    #job-stats {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .job-points,
+    #job-description {
+        font-size: 16px;
+    }
+}

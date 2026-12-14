@@ -1,0 +1,118 @@
+/* General Layout */
+
+#home-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#overview,
+#plot-hook {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+/* Hook Text */
+
+.hook {
+    width: 75%;
+    padding: 20px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    font-family: "Noto Sans";
+    text-align: left;
+}
+
+/* Hook Image */
+
+#img-hook {
+    display: flex;
+    height: 600px;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+#personal-image {
+    object-fit: contain;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+/* Expansion Card Section */
+
+#expansion-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#expansion-container h1 {
+    margin: 0;
+    margin-top: 50px;
+    padding: 0;
+}
+
+#expansion-card-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: center;
+    margin-top: 1%;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 5rem;
+}
+
+#expansion-section {
+    align-items: center;
+}
+
+/* Media Queries */
+
+@media (max-width: 1000px) {
+    .hook {
+        width: 85%;
+    }
+
+    #img-hook {
+        height: 450px;
+    }
+
+    #expansion-card-container {
+        width: 100%;
+        box-sizing: border-box;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .hook {
+        width: 90%;
+        padding: 15px;
+    }
+
+    #img-hook {
+        width: 90%;
+        height: auto;
+    }
+
+    #personal-image {
+        width: 100%;
+        height: auto;
+    }
+
+    #expansion-container h1 {
+        margin-top: 30px;
+    }
+
+    #expansion-card-container {
+        width: 100%;
+        box-sizing: border-box;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}

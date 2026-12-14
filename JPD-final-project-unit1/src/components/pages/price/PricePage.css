@@ -1,0 +1,490 @@
+/* General Layout */
+
+#price-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#free-v-sub-comparison-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-content: center;
+    justify-items: center;
+    width: 100%;
+    height: 100%;
+    gap: 4rem;
+}
+
+.price-page-title {
+    padding-top: 4%;
+    text-align: center;
+}
+
+/* Free v Subscription Table */
+
+#fVp-comparison-table {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 72%;
+    max-width: 1000px;
+    padding-left: 3%;
+    padding-right: 3%;
+    padding-bottom: 1.4%;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+#category-title {
+    display: flex;
+    text-transform: capitalize;
+    align-items: center;
+    justify-content: center;
+}
+
+#comp-card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    width: 100%;
+}
+
+#comp-card-container .price-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.comparison-header,
+.comparison-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    width: 100%;
+}
+
+.comparison-header {
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid #aaa;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.comparison-row {
+    padding: .5rem 0;
+    font-family: "Noto Sans";
+    font-size: 18px;
+}
+
+.checkmark {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.x-mark {
+    color: #c62828;
+    font-weight: bold;
+}
+
+.free-v-paid {
+    text-align: center;
+}
+
+/* Fees Information */
+
+#alignment-container {
+    width: 100%;
+}
+
+#fees-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 72%;
+    max-width: 1000px;
+    padding-left: 3%;
+    padding-right: 3%;
+    padding-bottom: 1.5%;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.price-card, .service-card {
+    width: 100%;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.price-card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Noto Sans";
+    font-size: 18px;
+}
+
+.price-card th,
+.price-card td {
+    padding: 14px 12px;
+}
+
+.price-card th {
+    border-bottom: 1px solid #afafaf;
+    text-align: left;
+}
+
+/* Expansion Digital Upgrades Overlay */
+
+#upgrade-note-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#upgrade-note-organization {
+    display: flex;
+}
+
+#info-symbol {
+    
+    margin-left: 0;
+    padding-right: 10px;
+    color: #d90000;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#upgrade-note {
+    font-family: "Noto Sans";
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+#upgrade-btn {
+    padding: 4px 10px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    font-family: "Noto Sans";
+    font-size: 16px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#upgrade-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
+}
+
+#upgrade-popup {
+    position: relative;
+    width: 70%;
+    max-width: 900px;
+    max-height: 80vh;
+    margin: 2rem;
+    padding: 1.5%;
+    overflow-y: auto;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 5px 4px 8px rgba(0, 0, 0, .5);
+}
+
+#upgrade-title-container {
+    line-height: 1.25;
+}
+
+#upgrade-subtitle {
+    font-weight: 500;
+    text-align: center;
+}
+
+.upgrade-card {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.upgrade-card {
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+}
+
+.upgrade-header,
+.service-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: .5rem;
+    margin-bottom: 1.3rem;
+}
+
+.upgrade-title,
+.service-title {
+    margin: 0;
+    padding-top: 1.5rem;
+}
+
+.price-badge {
+    padding-top: 1.5rem;
+    font-family: "Noto Sans";
+}
+
+.upgrade-points,
+.service-description {
+    margin: .5rem 0;
+    font-family: "Noto Sans";
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+.service-description {
+    white-space-collapse: preserve-breaks;
+}
+
+#close-btn-container {
+    display: flex;
+    justify-content: center;
+}
+
+#close-btn {
+    width: 70px;
+    padding: 2px;
+    border: none;
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    font-family: "Noto Sans";
+    font-size: 16px;
+}
+
+/* Services Information */
+
+#services-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    width: 100%;
+}
+
+#services-container .service-card {
+    align-self: center;
+}
+
+.services-note-container {
+    padding-top: 1%;
+    text-align: right;
+}
+
+.service-blurb {
+    font-family: "Noto Sans";
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Data Centers */
+
+#region-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 70%;
+    line-height: .7;
+}
+
+#datacenter-head {
+    padding-bottom: 1%;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+#region-button-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: 52%;
+    border-radius: 12px;
+}
+
+.region-button {
+    flex-shrink: 0;
+    margin-top: 20px;
+    padding: 10px 5%;
+    border: none;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    font-family: "Noto Sans";
+    font-size: 20px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.region-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
+}
+
+#server-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    width: fit-content;
+    min-height: 600px;
+    margin-bottom: 5%;
+    gap: 2rem;
+    border-radius: 20px;
+}
+
+.datacenter-card {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    height: 100%;
+    min-height: 450px;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.datacenter-title {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.world-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: "Noto Sans";
+}
+
+.world-name {
+    margin: 0;
+    padding: 6px;
+}
+
+.world-name::before {
+    content: "♦";
+    margin-left: 0;
+    padding-right: 10px;
+    color: #4caf50;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* Media Queries */
+
+@media (max-width: 1000px) {
+    #fVp-comparison-table,
+    #fees-container {
+        width: 90%;
+    }
+
+    .price-card,
+    .service-card,
+    .upgrade-card {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    #region-container {
+        width: 90%;
+    }
+
+    #region-button-container {
+        flex-wrap: wrap;
+        width: 90%;
+    }
+
+    #server-container {
+        flex-wrap: wrap;
+        width: 90%;
+        gap: 1rem;
+    }
+
+    .datacenter-card {
+        width: 280px;
+    }
+}
+
+@media (max-width: 700px) {
+    .price-page-title {
+        padding-top: 2%;
+    }
+
+    #fVp-comparison-table,
+    #fees-container {
+        width: 90%;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .comparison-header,
+    .comparison-row,
+    .price-card table {
+        font-size: 16px;
+    }
+
+    .comparison-header,
+    .comparison-row {
+        grid-template-columns: 1.5fr 1fr 1fr;
+    }
+
+    .price-card th,
+    .price-card td {
+        padding: 8px 5px;
+    }
+
+    #upgrade-popup {
+        width: 90%;
+        margin: 1rem;
+        padding: 1rem;
+        box-sizing: border-box;
+    }
+
+    .upgrade-points,
+    .service-description {
+        font-size: 16px;
+    }
+
+    #region-button-container {
+        width: 100%;
+        gap: .5rem;
+    }
+
+    .region-button {
+        margin-top: 10px;
+        padding: 10px 15px;
+        font-size: 16px;
+    }
+
+    #server-container {
+        width: 95%;
+        min-height: 0;
+    }
+
+    .datacenter-card {
+        width: 45%;
+        min-height: 400px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 500px) {
+    .datacenter-card {
+        width: 100%;
+    }
+}

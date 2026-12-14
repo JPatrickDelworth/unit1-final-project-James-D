@@ -1,11 +1,102 @@
-:root {
+/* Global Layout and Style */
 
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap');
+
+:root {
+    font-family: "Noto Sans", sans-serif;
+    color: #242424;
+    background-color: #fff;
+
+    --font-heading: "Noto Serif", serif;
+    --font-body: "Noto Sans", sans-serif;
+    --text-color: #242424;
+    --muted-text: #666;
+    --border-color: #d5d5d5;
+    --card-background: #fff;
+    --button-radius: 8px;
+    --transition-standard: .25s ease;
 }
 
 body {
-
+    margin: 0;
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.5;
 }
 
-#root {
+button,
+input,
+textarea {
+    font: inherit;
+}
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-color);
+    font-family: var(--font-heading);
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+h4 {
+    font-size: 1.1rem;
+}
+
+h5 {
+    font-size: 1rem;
+}
+
+h6 {
+    font-size: .9rem;
+}
+
+
+p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+button {
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #777;
+    outline-offset: 3px;
+}
+
+/* Shared Style Section */
+
+#name,
+#email,
+#message {
+    border: 1px solid var(--border-color);
+    border-radius: var(--button-radius);
+    background-color: #fff;
+    color: var(--text-color);
+    font-family: var(--font-body);
+}
+
+#name::placeholder,
+#email::placeholder,
+#message::placeholder {
+    color: var(--muted-text);
 }
