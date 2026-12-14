@@ -8,7 +8,9 @@ function ExpansionSection () {
     const [selectedExpansion, setSelectedExpansion] = useState(null);
     
     return (
-        <div id="expansion-section"
+        <div
+            id="expansion-section"
+            className={selectedExpansion !== null ? "has-expanded-card" : ""}
             onClick={() => setSelectedExpansion(null)}  
         >
             {expansionInfo.map((expansion, index) => (

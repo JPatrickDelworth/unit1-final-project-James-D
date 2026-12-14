@@ -34,7 +34,7 @@ function CharNClassPage() {
                             ))
                         }
                     </div>
-                    <div id="race-info-container">
+                    <div id="race-info-container" key={selectedRace.name}>
                         <CharCard character={selectedRace}/>
                     </div>
                 </div>

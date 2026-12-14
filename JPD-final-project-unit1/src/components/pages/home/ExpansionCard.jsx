@@ -26,7 +26,7 @@ function ExpansionCard ({ expansion, expanded, onClick }) {
                             </div>
                         </div>
 
-                            <h3 className="expansion-overview-heading">Overview</h3>
+                            <h2 className="expansion-overview-heading">Overview</h2>
                             <p className="expansion-overview-details">{expansion.personalDescription}</p>
                     </div>
                 </div>

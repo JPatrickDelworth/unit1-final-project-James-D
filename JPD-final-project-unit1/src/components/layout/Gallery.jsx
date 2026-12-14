@@ -9,35 +9,36 @@ function Gallery() {
 
     const [selectedImageIndex, setSelectedImageIndex] = useState(null);
     const [showLightbox, setShowLightbox] = useState(false);
-    const [startIndex, setStartIndex] = useState(0);
+    const [startIndex, setStartIndex] = useState(gallery.length);
+    const loopingGallery = [...gallery, ...gallery, ...gallery];
 
     const nextImages = () => {
-        if (startIndex < gallery.length - 6) {
-            setStartIndex(startIndex + 1);
-        }
+        setStartIndex((currentIndex) =>
+            currentIndex >= gallery.length * 2 ? gallery.length : currentIndex + 1
+        );
     }
 
     const previousImages = () => {
-        if(startIndex > 0) {
-            setStartIndex(startIndex - 1);
-        }
+        setStartIndex((currentIndex) =>
+            currentIndex <= 0 ? gallery.length : currentIndex - 1
+        );
     }
 
     return (
         <div className="gallery-box">
 
-            <button className="gallery-btn" onClick={previousImages} disabled={startIndex === 0}>
+            <button className="gallery-btn" onClick={previousImages} disabled={gallery.length <= 6}>
                 ◀
             </button>
             <div className="gallery-window" >
                 <div className="gallery-row" style={{transform: `translateX(-${startIndex * (imageWidth + imageGap)}px)`}}>
-                    {gallery.map((image, index) => (
+                    {loopingGallery.map((image, index) => (
                         <img
-                            key={image.id}
+                            key={`${image.id}-${index}`}
                             src={image.image}
                             alt={image.title}
                             onClick = {() => {
-                                setSelectedImageIndex(index);
+                                setSelectedImageIndex(index % gallery.length);
                                 setShowLightbox(true);
                             }}
                         />
@@ -45,7 +46,7 @@ function Gallery() {
                     
                 </div>
             </div>
-            <button className="gallery-btn" onClick={nextImages} disabled={startIndex >= gallery.length - 6}>
+            <button className="gallery-btn" onClick={nextImages} disabled={gallery.length <= 6}>
                 ▶
             </button>
             { showLightbox && (
@@ -63,7 +64,7 @@ function Gallery() {
                                 alt={gallery[selectedImageIndex].title}
                             />
                             <button className="lightbox-arrow-right" onClick={() => setSelectedImageIndex(
-                                selectedImageIndex + 1) % gallery.length}
+                                (selectedImageIndex + 1) % gallery.length)}
                             >
                                 ▶
                             </button>

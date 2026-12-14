@@ -1,13 +1,34 @@
+/* General Layout */
+
 #about-page {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
+/* Headings */
+
 #about-title {
-    display:flex;
+    display: flex;
     justify-content: center;
     padding: 20px;
+}
+
+
+#about-text-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+#about-text {
+    display: block;
+    width: 72%;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    line-height: 1.5;
+    text-align: left;
 }
 
 #submission-form-title {
@@ -15,20 +36,21 @@
     padding-top: 20px;
 }
 
+/* Comment Submission Form */
+
 #form-box-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
-
 }
 
 #form-container {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 10px;
     width: 100%;
+    padding: 10px;
 }
 
 #id-form-container {
@@ -42,54 +64,55 @@
     align-items: center;
 }
 
+#name,
+#email {
+    width: 400px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
 #name {
     margin-right: 5px;
-    padding: 10px;
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
-    width: 400px;
 }
 
 #email {
     margin-left: 5px;
-    padding: 10px;
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
-    width: 400px;
 }
 
 #message {
-    padding: 10px;
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
     width: 800px;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 
 #submit-button {
+    width: 100px;
     margin-top: 20px;
     padding: 10px;
-    border-radius: 12px;
     border: none;
+    border-radius: 12px;
     background-color: white;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
-    width: 100px;
-    transition: 0.3s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    transition: var(--transition-standard);
     cursor: pointer;
 }
 
 #submit-button:hover {
-    transform: scale(1.1)
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
 }
+
+/* Visitor Comments Section */
 
 #comment-container {
     display: flex;
     flex-direction: column;
-    padding: 20px;
     align-items: center;
-
+    padding: 20px;
 }
 
 #comments-title {
@@ -99,11 +122,32 @@
 
 #comments-list {
     align-items: center;
-    border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .45)
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+
+.comment-card {
+    padding: 20px 0;
+}
+
+.comment-header {
+    padding-bottom: .5rem;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 1rem;
 }
 
 #comment-name-data {
     padding-bottom: 5px;
+    font-weight: bold;
+}
+
+#comment-date {
+    color: #666;
+    font-style: italic;
+}
+
+#comment-text-data {
+    margin: 1rem 0 0;
+    line-height: 1.5;
 }

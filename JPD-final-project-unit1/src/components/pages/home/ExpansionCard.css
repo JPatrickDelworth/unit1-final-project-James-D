@@ -1,60 +1,46 @@
+/* Expansion Card - Base + Expanded */
+
 .expansion-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    
     width: 200px;
     height: 600px;
-    
-    border: none;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
-    border-radius: 12px;
-
-    cursor: pointer;
-    overflow: hidden;
     padding: 8px;
+    overflow: hidden;
+    border: none;
+    border-radius: 12px;
     background: white;
-    position: relative;
-
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    cursor: pointer;
     transition:
-        width .4s ease,
-        padding .4s ease,
-        0.3s;
-
+        width .6s ease,
+        padding .6s ease,
+        transform .35s ease,
+        box-shadow .35s ease;
 }
 
 .expansion-card.expanded {
     width: 400px;
-    height: 600px;
+    height: auto;
+    min-height: 600px;
     padding: 2%;
     justify-content: flex-start;
-    margin: 4%;
-    
+    overflow: visible;
 }
 
-.expansion-overall {
-    width: 100%;
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    overflow: hidden;
-    transition:
-        grid-template-rows .4s ease,
-        opacity .3s ease;
+.expansion-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
 }
 
-.expansion-overall.visible {
-    grid-template-rows: 1fr;
-    opacity: 1;
+.expansion-card.expanded:hover {
+    transform: none;
 }
 
-.expansion-inner {
-    min-height: 0;
-    width: 100%;
-    overflow-wrap: break-word;
-    overflow: hidden;
-}
+/* Expansion Logos */
 
 .collapsed-logo {
     position: absolute;
@@ -62,50 +48,72 @@
     left: 50%;
     width: 150%;
     height: auto;
-    object-fit:contain;
-    transform: translate(-50%, -50%)rotate(90deg);
+    object-fit: contain;
+    transform: translate(-50%, -50%) rotate(90deg);
 }
 
 .expanded-logo {
-    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 100%;
     margin-bottom: 10px;
 }
 
-.expansion-card:hover {
-    transform: scale(1.05);
+/* Variable Size for Expansion Card */
+
+.expansion-overall {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 100%;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        grid-template-rows .6s ease,
+        opacity .5s ease;
 }
 
+.expansion-overall.visible {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    overflow: visible;
+}
+
+.expansion-inner {
+    width: 100%;
+    min-height: 0;
+    overflow: visible;
+    overflow-wrap: break-word;
+}
+
+/* Expansion Card Textm Information */
+
 .expansion-details-container {
-    
     display: flex;
     flex-direction: column;
 }
 
 .expansion-details {
+    margin: 5px 0;
     font-size: 16px;
     line-height: 1.4;
-    margin: 5px 0;
 }
 
 .expansion-jobs {
-    font-size: 18px;
-    padding: 0;
     margin-top: .5%;
-}
-
-.expansion-overview-details {
+    padding: 0;
     font-size: 18px;
-    padding-top: 0;
 }
 
 .expansion-overview-heading {
     display: flex;
-    margin-top: 8%;
-    font-size: 22px;
-    padding-top: 0;
     justify-content: center;
+    margin-top: 8%;
+    padding-top: 0;
+    font-size: 22px;
 }
 
+.expansion-overview-details {
+    padding-top: 0;
+    font-size: 18px;
+}

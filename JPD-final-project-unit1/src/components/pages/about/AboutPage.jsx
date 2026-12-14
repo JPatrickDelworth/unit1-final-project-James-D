@@ -153,8 +153,10 @@ const sampleComments = [
                 <div id="comments-list">
                     {comments.map((comment, index) => (
                         <div className="comment-card" key={index}>
-                            <div id="comment-name-data">{comment.name}</div>
-                            <div id="comment-date">{comment.date}</div>
+                            <div className="comment-header">
+                                <div id="comment-name-data">{comment.name}</div>
+                                <div id="comment-date">{comment.date}</div>
+                            </div>
                             <p id="comment-text-data">{comment.comment}</p>
                         </div>
                     ))}                    

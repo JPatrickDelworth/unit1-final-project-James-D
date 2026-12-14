@@ -1,4 +1,11 @@
-#expansion-section{
+/* Expansion Section */
+
+#expansion-section {
     display: flex;
     gap: 20px;
+    overflow-anchor: none;
+}
+
+#expansion-section.has-expanded-card {
+    min-height: 1000px;
 }

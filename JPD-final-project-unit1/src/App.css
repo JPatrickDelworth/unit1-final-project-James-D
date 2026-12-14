@@ -1,13 +1,11 @@
+/* General Default Layout */
+
 #app {
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 .logo-container {
-    
     margin: 30px;
-}
-
-p {
-   font-size: 18px;
 }

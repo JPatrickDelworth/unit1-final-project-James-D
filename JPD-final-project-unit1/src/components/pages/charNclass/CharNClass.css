@@ -1,11 +1,15 @@
+/* General Layout */
+
 #charNclass-page {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
+/* Playable Race Information */
+
 #race-container {
-    display:flex;
+    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -19,101 +23,117 @@
 #race-choice-container {
     display: flex;
     flex-direction: column;
-    padding-right: 40px;
     justify-content: center;
+    padding-right: 40px;
 }
 
 #race-info-container {
     display: flex;
-    white-space: pre-line;
-    text-align: justify;
     justify-content: stretch;
-    height: 800px;
     width: 1000px;
-    overflow: hidden;
+    height: auto;
+    min-height: 800px;
+    overflow: visible;
     border: none;
     border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
-    
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    white-space: pre-line;
+    text-align: justify;
+    transform-origin: top;
+    animation: race-info-expand .5s ease-out;
+}
+
+/* Expands when text in race-info-container exceeds default size. */
+@keyframes race-info-expand {
+    from {
+        opacity: .7;
+        transform: scaleY(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
 }
 
 .race-button {
-    height: 75px;
-    width: 85px;
-    margin-bottom: 24%;
-    border-radius: 12px;
-    border: 1px solid;
+    display: flex;
     justify-content: center;
-    background-color: white;
+    align-items: center;
+    width: 85px;
+    height: 75px;
+    margin-bottom: 24%;
     border: none;
+    border-radius: 12px;
+    background-color: white;
     font-family: "Noto Serif";
     font-weight: 600;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
-    transition: transform .3s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    transition: transform .25s ease, box-shadow .25s ease;
     cursor: pointer;
 }
 
 .race-button:hover {
-    transform: scale(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
 }
+
+/* Job Section */
 
 #class-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding-top: 50px;
-    padding-bottom: 50px
+    padding-bottom: 50px;
 }
 
 .class-row {
     display: flex;
-    justify-content: center;
     flex-direction: row;
+    justify-content: center;
 }
 
 .job-button {
-    height: 75px;
     width: 85px;
-    border-radius: 12px;
-    border: 1px solid;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
-    background: white;
-    border: none;
+    height: 75px;
     margin: 10px;
-    transition: transform .3s;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    transition: transform .25s ease, box-shadow .25s ease;
     cursor: pointer;
-
 }
 
 .job-button:hover {
-    transform: scale(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
 }
 
+/* Job Card */
+
 .popup-overlay {
-    position:fixed;
+    position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
     display: flex;
     justify-content: center;
     justify-items: center;
     align-items: center;
-    
-    
+    background: rgba(0, 0, 0, .6);
 }
 
 #job-card {
-    width: 70%;
-    max-width: 900px;
-    background-color: white;
-    box-shadow: 5px 4px 8px rgba(0,0,0, .5);
-    padding: 1.5%;
-    border-radius: 12px;
-    margin: 5% 5% 20%;
-    line-height: 26px;
-    height: 43%;
-    max-height: 700px;
     position: relative;
+    width: 70%;
+    height: 43%;
+    max-width: 900px;
+    max-height: 700px;
+    margin: 5% 5% 20%;
+    padding: 1.5%;
     overflow: hidden;
-
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 5px 4px 8px rgba(0, 0, 0, .5);
+    line-height: 26px;
 }

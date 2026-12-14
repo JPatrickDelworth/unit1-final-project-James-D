@@ -28,13 +28,15 @@ function Price () {
 
     return (
         <div id="price-page">
-            <LogoContainer />
+            <div className="logo-container">
+                <LogoContainer id="logo" />
+            </div>
             <div id="free-v-sub-comparison-container">
                 <div id="fVp-comparison-table">
-                    <h2 className="price-page-title">Free Trial vs Paid Subscription</h2>
+                    <h1 className="price-page-title">Free Trial vs Paid Subscription</h1>
                     <div id="comp-card-container">
                         {Object.entries(subcomp).map(([category, features]) => (
-                            <div className="price-card" key={category}><h3 id="category-title">{category}</h3>
+                            <div className="price-card" key={category}><h2 id="category-title">{category}</h2>
                                 <div className="comparison-header">
                                     <span>Feature</span>
                                     <span className= "free-v-paid">Free Trial</span>
@@ -61,7 +63,7 @@ function Price () {
 
                 </div>
                 <div id="fees-container">
-                    <h2 className="price-page-title"> Game Editions</h2>
+                    <h1 className="price-page-title"> Game Editions</h1>
                     <div className="price-card">
                             <table>
                                 <thead>
@@ -82,19 +84,22 @@ function Price () {
                                 </tbody>
                             </table>
                             <div id="upgrade-note-container">
-                                <p id="upgrade-note">{fees.upgrade.note}</p>
+                                <div id="upgrade-note-organization">
+                                    <p id="info-symbol">ⓘ</p>
+                                    <p id="upgrade-note">{fees.upgrade.note}</p>
+                                </div>
                                 <button id="upgrade-btn" onClick={() => setShowUpgradePopup(true)}> <strong>View Collector's Edition Upgrades</strong></button>
                                 { showUpgradePopup && (
                                     <div className="popup-overlay" onClick={() => setShowUpgradePopup(false)}>
                                         <div id="upgrade-popup" onClick={(event) => event.stopPropagation()}>
                                             <div id="upgrade-title-container">
-                                                <h3 className="price-page-title">Collector's Edition Digital Upgrades</h3>
-                                                <h5 id="upgrade-subtitle">Purchasing The Complete Collector's Edition Includes All The Below Upgrades</h5>
+                                                <h1 className="price-page-title">Collector's Edition Digital Upgrades</h1>
+                                                <p id="upgrade-subtitle">Purchasing The Complete Collector's Edition Includes All The Below Upgrades</p>
                                             </div>
                                                 {fees.upgrade.editions.map((upgrade) => (
                                                     <div className="upgrade-card" key={upgrade.name}>
                                                         <div className="upgrade-header">
-                                                            <h4 className="upgrade-title">{upgrade.name}</h4>
+                                                            <h2 className="upgrade-title">{upgrade.name}</h2>
                                                             <span className="price-badge">{upgrade.price}</span>
                                                         </div>
                                                         
@@ -112,7 +117,7 @@ function Price () {
                                 )}
                             </div>
                     </div>
-                    <h2 className="price-page-title">Subscription Fees</h2>
+                    <h1 className="price-page-title">Subscription Fees</h1>
                     <div className="price-card">
                         <table>
                             <thead>
@@ -139,13 +144,13 @@ function Price () {
                             </tbody>
                         </table>
                     </div>
-                    <h2 className="price-page-title">Services</h2>
+                    <h1 className="price-page-title">Services</h1>
                     <div id="services-container">
                         {fees.services.map((service) => (
                             <div className="service-card" key={service.name}>
 
                                 <div className="service-header">
-                                <h4 className="service-title">{service.name}</h4>
+                                <h2 className="service-title">{service.name}</h2>
                                 <span className='price-badge'>{service.price}</span>
                                 </div>
                                 <p className="service-description">{service.description}</p>
@@ -159,7 +164,7 @@ function Price () {
                     </div>
                 </div>
                 <div id="region-container">
-                    <h2 className="price-page-title">Data Centers</h2>
+                    <h1 className="price-page-title">Data Centers</h1>
                     <div id="region-button-container">
                         {
                             regions.map((region) => (

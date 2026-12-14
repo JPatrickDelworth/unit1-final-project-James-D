@@ -6,7 +6,7 @@ function CharCard (props) {
     return (
         <div id="char-card">
             <div id="content-container">
-                <h1 id="race-name">{props.character.name}</h1>
+                <h2 id="race-name">{props.character.name}</h2>
                 <div className="content-orientation">
                     <p id="background" className="info">{props.character.overview}</p>
                 </div>
@@ -14,7 +14,7 @@ function CharCard (props) {
                     <p id="naming-convention" className="info">{props.character.namingConvention}</p>
                 </div>
                 <div id="clan-container">
-                    <h2 id="clan-title">Clans</h2>
+                    <h3 id="clan-title">Clans</h3>
                     <div id="clans">
                         <p className="clan">{props.character.sub1}</p>
                         <p className="clan">{props.character.sub2}</p>
