@@ -52,7 +52,6 @@ function Gallery() {
             { showLightbox && (
                 <div className="lightbox-overlay" onClick={() => setShowLightbox(false)}>
                     <div className="lightbox" onClick={(event) => event.stopPropagation()}>
-                        <button className="lightbox-close" onClick={() => setShowLightbox(false)}>✕</button>
                        <div className="full-gallery-container">
                             <button className="lightbox-arrow-left" onClick={() => setSelectedImageIndex(
                                 (selectedImageIndex - 1 + gallery.length) % gallery.length)}

@@ -21,7 +21,9 @@
     flex: 2;
     flex-direction: column;
     align-items: center;
+    min-width: 0;
     padding: 2%;
+    box-sizing: border-box;
     font-family: "Noto Sans";
     line-height: 1.4;
 }
@@ -33,6 +35,7 @@
 
 .content-orientation {
     width: 100%;
+    min-width: 0;
     text-align: left;
 }
 
@@ -44,6 +47,7 @@
 #clans {
     display: flex;
     justify-content: center;
+    width: 100%;
 }
 
 .clan {
@@ -51,6 +55,7 @@
     margin-right: 5%;
     margin-bottom: 3%;
     padding: 5px 10px;
+    box-sizing: border-box;
     border-radius: 8px;
     font-size: 20px;
     font-family: "Noto Sans";
@@ -77,9 +82,10 @@
 
 .info {
     font-size: 18px;
+    overflow-wrap: break-word;
 }
 
-/* CharCard Media Queries */
+/* Media Queries */
 
 @media (max-width: 1000px) {
     #char-card,
@@ -92,12 +98,42 @@
     #char-card {
         display: flex;
         flex-direction: column-reverse;
+        height: auto;
+        min-height: 0;
+    }
+
+    #content-container,
+    .photo {
+        flex: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .photo {
+        height: auto;
     }
 }
 
 @media (max-width: 700px) {
+    #content-container {
+        padding: 15px;
+    }
+
     .photo img {
         max-width: 100%;
         height: auto;
+    }
+
+    #race-name {
+        width: 100%;
+    }
+
+    #clans {
+        flex-wrap: wrap;
+    }
+
+    .clan {
+        margin-left: 5px;
+        margin-right: 5px;
     }
 }

@@ -10,7 +10,7 @@ function HomePage() {
     return (
         <div id="home-page">
             <div className="logo-container">
-                <LogoContainer id="logo" />
+                <LogoContainer />
             </div>
             <div id="overview" className="hook-text">
                 <p className="hook">{hook.gameplay}</p>
@@ -25,7 +25,7 @@ function HomePage() {
                 <Gallery />
             </div>
             <div id="expansion-container">
-                    <h1>Expansions</h1>
+                    <h1>Base Game and Expansions</h1>
                 <div id="expansion-card-container">
                     <ExpansionSection />
                 </div>

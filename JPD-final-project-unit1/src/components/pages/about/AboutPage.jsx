@@ -83,7 +83,7 @@ const sampleComments = [
     return (
         <div id="about-page">
             <div className="logo-container">
-                <LogoContainer id="logo" />
+                <LogoContainer />
             </div>
             <div id="about-info-container">
                 <div id="about-title-container">

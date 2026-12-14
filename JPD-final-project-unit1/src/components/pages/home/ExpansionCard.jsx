@@ -18,11 +18,11 @@ function ExpansionCard ({ expansion, expanded, onClick }) {
                 <div className={`expansion-overall ${expanded ? "visible" : ""}`}>
                     <div className="expansion-inner">
                         <div className="expansion-details-container">
-                            <p className="expansion-details"><strong>Release:</strong>{expansion.release}</p>
-                            <p className="expansion-details"><strong>Level Cap:</strong>{expansion.maxLvl}</p>
+                            <p className="expansion-details"><strong>Release: </strong>{expansion.release}</p>
+                            <p className="expansion-details"><strong>Level Cap: </strong>{expansion.maxLvl}</p>
 
                             <div className="expansion-jobs">
-                                <p className="expansion-jobs"><strong>Jobs:</strong> {expansion.addedJobs.join(", ")}</p>
+                                <p className="expansion-jobs"><strong>Jobs: </strong> {expansion.addedJobs.join(", ")}</p>
                             </div>
                         </div>
 

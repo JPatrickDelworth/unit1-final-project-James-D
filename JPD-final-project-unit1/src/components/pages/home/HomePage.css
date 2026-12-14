@@ -30,6 +30,8 @@
 #img-hook {
     display: flex;
     height: 600px;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
 }
 
 #personal-image {
@@ -66,4 +68,51 @@
 
 #expansion-section {
     align-items: center;
+}
+
+/* Media Queries */
+
+@media (max-width: 1000px) {
+    .hook {
+        width: 85%;
+    }
+
+    #img-hook {
+        height: 450px;
+    }
+
+    #expansion-card-container {
+        width: 100%;
+        box-sizing: border-box;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .hook {
+        width: 90%;
+        padding: 15px;
+    }
+
+    #img-hook {
+        width: 90%;
+        height: auto;
+    }
+
+    #personal-image {
+        width: 100%;
+        height: auto;
+    }
+
+    #expansion-container h1 {
+        margin-top: 30px;
+    }
+
+    #expansion-card-container {
+        width: 100%;
+        box-sizing: border-box;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
 }

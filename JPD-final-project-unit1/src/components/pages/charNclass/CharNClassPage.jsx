@@ -16,7 +16,7 @@ function CharNClassPage() {
     return (
         <div id="charNclass-page">
             <div className="logo-container">
-                <LogoContainer id="logo" />
+                <LogoContainer />
             </div>
             <div id="race-container">
                 <h1>Playable Races</h1>
@@ -52,36 +52,8 @@ function CharNClassPage() {
                             )
                     }
                 </div>
-                <div id="class-row-1" className="class-row">
-                    {combatJobs.slice(0, 10).map((job) => (
-                        <button
-                            key={job.name}
-                            className="job-button"
-                            onClick={() => {
-                                setSelectedJob(job);
-                                setShowJobCard(true);
-                            }}
-                        >
-                            <img src= {job.icon} alt= {job.main} />
-                        </button>
-                    ))}
-                </div>
-                <div id="class-row-2" className="class-row">
-                    {combatJobs.slice(10, 20).map((job) => (
-                        <button
-                            key={job.name}
-                            className="job-button"
-                            onClick={() => {
-                                setSelectedJob(job);
-                                setShowJobCard(true);
-                            }}
-                        >
-                            <img src= {job.icon} alt= {job.main} />
-                        </button>
-                    ))}
-                </div>
-                <div id="class-row-3" className="class-row">
-                    {combatJobs.slice(20).map((job) => (
+                <div className="class-row">
+                    {combatJobs.map((job) => (
                         <button
                             key={job.name}
                             className="job-button"

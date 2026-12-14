@@ -288,7 +288,7 @@
 .service-blurb {
     font-family: "Noto Sans";
     font-size: 18px;
-    line-height: .7;
+    line-height: 1.5;
 }
 
 /* Data Centers */
@@ -383,4 +383,108 @@
     color: #4caf50;
     font-size: 35px;
     font-weight: bold;
+}
+
+/* Media Queries */
+
+@media (max-width: 1000px) {
+    #fVp-comparison-table,
+    #fees-container {
+        width: 90%;
+    }
+
+    .price-card,
+    .service-card,
+    .upgrade-card {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    #region-container {
+        width: 90%;
+    }
+
+    #region-button-container {
+        flex-wrap: wrap;
+        width: 90%;
+    }
+
+    #server-container {
+        flex-wrap: wrap;
+        width: 90%;
+        gap: 1rem;
+    }
+
+    .datacenter-card {
+        width: 280px;
+    }
+}
+
+@media (max-width: 700px) {
+    .price-page-title {
+        padding-top: 2%;
+    }
+
+    #fVp-comparison-table,
+    #fees-container {
+        width: 90%;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .comparison-header,
+    .comparison-row,
+    .price-card table {
+        font-size: 16px;
+    }
+
+    .comparison-header,
+    .comparison-row {
+        grid-template-columns: 1.5fr 1fr 1fr;
+    }
+
+    .price-card th,
+    .price-card td {
+        padding: 8px 5px;
+    }
+
+    #upgrade-popup {
+        width: 90%;
+        margin: 1rem;
+        padding: 1rem;
+        box-sizing: border-box;
+    }
+
+    .upgrade-points,
+    .service-description {
+        font-size: 16px;
+    }
+
+    #region-button-container {
+        width: 100%;
+        gap: .5rem;
+    }
+
+    .region-button {
+        margin-top: 10px;
+        padding: 10px 15px;
+        font-size: 16px;
+    }
+
+    #server-container {
+        width: 95%;
+        min-height: 0;
+    }
+
+    .datacenter-card {
+        width: 45%;
+        min-height: 400px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 500px) {
+    .datacenter-card {
+        width: 100%;
+    }
 }

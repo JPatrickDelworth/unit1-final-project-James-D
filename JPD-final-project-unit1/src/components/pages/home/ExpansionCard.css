@@ -86,7 +86,7 @@
     overflow-wrap: break-word;
 }
 
-/* Expansion Card Textm Information */
+/* Expansion Card Text Information */
 
 .expansion-details-container {
     display: flex;
@@ -116,4 +116,71 @@
 .expansion-overview-details {
     padding-top: 0;
     font-size: 18px;
+}
+
+/* Media Queries */
+
+@media (max-width: 1350px) {
+    .expansion-card:not(.expanded) {
+        width: 170px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .expansion-card:not(.expanded) {
+        width: 140px;
+    }
+
+    .expansion-card.expanded {
+        width: 300px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .expansion-card:not(.expanded) {
+        width: 130px;
+    }
+
+    .expansion-card.expanded {
+        width: 280px;
+    }
+}
+
+@media (max-width: 700px) {
+    .expansion-card {
+        width: 110px;
+        height: 220px;
+        box-sizing: border-box;
+    }
+
+    .expansion-card:not(.expanded) .expansion-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .expansion-card:not(.expanded) .collapsed-logo {
+        position: static;
+        width: 90%;
+        transform: none;
+    }
+
+    .expansion-card.expanded {
+        width: 100%;
+        max-width: 400px;
+        box-sizing: border-box;
+    }
+
+    .expansion-card.expanded {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .expansion-card {
+        width: 90px;
+        height: 180px;
+    }
 }

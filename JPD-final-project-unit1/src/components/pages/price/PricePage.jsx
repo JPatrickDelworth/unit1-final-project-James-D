@@ -29,7 +29,7 @@ function Price () {
     return (
         <div id="price-page">
             <div className="logo-container">
-                <LogoContainer id="logo" />
+                <LogoContainer />
             </div>
             <div id="free-v-sub-comparison-container">
                 <div id="fVp-comparison-table">

@@ -13,7 +13,7 @@ export const expansionInfo = [
         release: "August 27, 2013",
         addedJobs: ["Paladin", "Warrior", "Dragoon", "Monk", "Bard", "Black Mage", "White Mage", "Summoner", "Scholar", "Ninja"],
         maxLvl: "50",
-        description: `Hydaelyn─a vibrant planet blessed by the Light of the Crystal. \n\nAmid azure seas, encompassing the westernmost of the Three Great Continents, there lies a realm embraced by gods and forged by heroes. Her name...Eorzea.\n\nIt is here that your tale unfolds. Beckoned by the Mothercrystal─the source of all life─you must embark upon a quest to deliver the land from an eternity of Darkness.`,
+        description: `Hydaelyn, a vibrant planet blessed by the Light of the Crystal. \n\nAmid azure seas, encompassing the westernmost of the Three Great Continents, there lies a realm embraced by gods and forged by heroes. Her name...Eorzea.\n\nIt is here that your tale unfolds. Beckoned by the Mothercrystal ─ the source of all life, you must embark upon a quest to deliver the land from an eternity of Darkness.`,
         personalDescription: "Five years after the 7th Umbral Calamity, the world has completely changed. From this chaos emerges threats both old and new. The Garlean Empire, which had previously attempted to conquer Eorzea, has renewed its forces to make a second attempt at conquest. The beast tribes have been gathering mass amounts of crystals to summon forth their deities to lay waste to those who oppress them. The mothercrystal warns of a shadow whispering forbidden knowledge into the ears of those who have the power to bring great change. With the old alliances shattered, and peace hanging by a mere thread who shall take a stand and defend Eorzea? Will it be you?",
         logo: arrLogo
     },
@@ -44,7 +44,7 @@ export const expansionInfo = [
         addedJobs: ["Gunbreaker", "Dancer"],
         maxLvl: "80",
         description: `Hero becomes villain as the Warrior of Light embraces the dark, and embarks upon an adventure that transcends worlds. Pore over these records─learn about the lands and the foes that await─and prepare for the trials ahead.\n\nAla Mhigo is at last free from imperial rule, but that liberty may prove fleeting as the Empire moves to both reclaim this bloodied nation and subjugate all of Eorzea.\n\nIn their hour of need, however, they cannot turn to the Warrior of Light. Nor to the Scions, who yet slumber, their souls adrift. The realm is left to struggle without its saviors, for they have been beckoned beyond time and space─beckoned to the First. Here a new adventure begins in a world where light ushers all unto oblivion. But hope is not yet lost, for where there is light there is shadow. `,
-        personalDescription: "A sorcerous beckoning to stave off an unwanted future. A dying land bathed in eternal light. The remaining scattered cities offer no hope as most await oblivion. From the blighted land come creatures transfigured by the oppressive light into angelic beings that inflict swift judgement on any all who cross their path. There is only one hope to deliver this land from its fate. The light must be cleaved; darkness must be unleashed. As you were once known as the Warrior of Light, you must now become the Warrior of Darkness.",
+        personalDescription: "A sorcerous beckoning to stave off an unwanted future. A dying land bathed in eternal light. The remaining scattered cities offer no hope and most await oblivion. From the blighted land beyond the wall of crystallized light come creatures transfigured by into angelic beings that inflict swift judgement on any all who cross their path. There is only one hope to deliver this land from its fate. The light must be cleaved; darkness must be unleashed. As you were once known as the Warrior of Light, you must now become the Warrior of Darkness.",
         logo: shbLogo
     },
     {
@@ -54,7 +54,7 @@ export const expansionInfo = [
         addedJobs: ["Reaper", "Sage"],
         maxLvl: "90",
         description: `Endwalker brings the tale of Hydaelyn and Zodiark to a conclusion eons in the making. To unravel its mysteries and conquer its challenges will be no common feat. May these records of key figures, looming adversaries, and lands yet untraveled serve you well.\n\nYet shadowed by their triumph in the First, the Warrior of Light and Scions of the Seventh Dawn are home at last. An even greater calamity than refulgent oblivion has been building in their absence, however─a second advent of the Final Days. Should all despair, the myriad conflicts that now ravage the land cannot but foretoken an end to life in the Source.\n\nOur tale─of a star, and of its souls─will see the Warrior of Light sail north to Sharlayan and east to Thavnair, forge a path to the heart of the Garlean Empire, and ascend to the heavens to set foot upon the very moon itself. FINAL FANTASY XIV's first grand saga approaches its highly anticipated conclusion! `,
-        personalDescription: "The Final Days have arrived. All across the land, monstrous beings appear en masse. It is only a matter of time before the end of all things. Some look to fight, others look to flee, others still accept it as deserved. But this has all happened before in a time before memory. The mistakes of the shadows have caught up with the present. Call your allies for you have many. Gather your resolve for it is your shield. Plunge into the depths of history to find the key to the Final Days and extinguish it at the source. Everything has led to this moment. Will you succumb to despair?",
+        personalDescription: "The Final Days have arrived. All across the land, monstrous beings appear en masse. It is only a matter of time before the end of all things. Some look to fight, others look to flee, others accept the cataclysm as deserved. But this has all happened before in a time before memory. The mistakes of the shadows have caught up with the present. Call your allies for you have many. Gather your resolve for it is your shield. Plunge into the depths of history to find the key to the Final Days and extinguish it at the source. Everything has led to this moment. Will you succumb to despair?",
         logo: ewLogo
     },
     {
@@ -70,11 +70,11 @@ export const expansionInfo = [
     {
         id: "ec",
         name: "Evercold",
-        release: "January 2027",
-        addedJobs: ["TBD"],
+        release: "February 23, 2027",
+        addedJobs: ["Bastion, Zephyr"],
         maxLvl: "110",
         description: ``,
-        personalDescription: "In a land apart a once vibrant world has become naught but ice and death. The citizens despaired and sought refuge in the skies. As the world froze into nothigness beneath, montrous creatures continue to march endlessly across the land. But that may all change with the arrival of the Far Wanderer...",
+        personalDescription: "In a land apart a once vibrant world has become naught but ice and death. The citizens despaired and sought refuge in the skies. As the world froze into nothigness beneath, mountainous creatures began to march endlessly across the land. But that may all change with the arrival of the Far Wanderer...",
         logo: ecLogo
     }
 

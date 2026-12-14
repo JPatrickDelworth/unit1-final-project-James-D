@@ -48,3 +48,17 @@
     text-align: justify;
     white-space: pre-line;
 }
+
+/* Media Queries */
+
+@media (max-width: 700px) {
+    #job-stats {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .job-points,
+    #job-description {
+        font-size: 16px;
+    }
+}

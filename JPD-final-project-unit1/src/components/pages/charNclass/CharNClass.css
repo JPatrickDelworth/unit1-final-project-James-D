@@ -31,9 +31,11 @@
     display: flex;
     justify-content: stretch;
     width: 1000px;
+    max-width: 100%;
     height: auto;
     min-height: 800px;
     overflow: visible;
+    box-sizing: border-box;
     border: none;
     border-radius: 12px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
@@ -84,6 +86,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
     padding-top: 50px;
     padding-bottom: 50px;
 }
@@ -91,7 +94,10 @@
 .class-row {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
+    width: 100%;
+    max-width: 1050px;
 }
 
 .job-button {
@@ -116,9 +122,9 @@
 .popup-overlay {
     position: fixed;
     inset: 0;
+    z-index: 10;
     display: flex;
     justify-content: center;
-    justify-items: center;
     align-items: center;
     background: rgba(0, 0, 0, .6);
 }
@@ -136,4 +142,75 @@
     background-color: white;
     box-shadow: 5px 4px 8px rgba(0, 0, 0, .5);
     line-height: 26px;
+}
+
+/* Media Queries */
+
+@media (max-width: 1000px) {
+    #race-container,
+    #class-container {
+        width: 90%;
+        padding-top: 30px;
+    }
+
+    #all-races-container {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    #race-choice-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        padding-right: 0;
+    }
+
+    .race-button {
+        margin: 10px;
+    }
+
+    #race-info-container {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+    }
+
+    .class-row {
+        flex-wrap: wrap;
+    }
+
+    .job-button {
+        margin: 10px;
+    }
+}
+
+@media (max-width: 700px) {
+    #race-container h1,
+    #class-container h1 {
+        text-align: center;
+    }
+
+    #race-info-container {
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .job-button {
+        margin: 6px;
+    }
+
+    #job-card {
+        width: 90%;
+        height: auto;
+        max-height: 85vh;
+        margin: 0;
+        padding: 10px;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
 }
