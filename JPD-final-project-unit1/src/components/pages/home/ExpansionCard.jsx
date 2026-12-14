@@ -3,7 +3,7 @@ import './ExpansionCard.css'
 function ExpansionCard ({ expansion, expanded, onClick }) {
     return (
         <div
-            className={`expansion-card ${expanded ? "expanded" : ""}`}
+            className={`expansion-card card-style ${expanded ? "expanded" : ""}`}
             onClick={onClick}
         >
             <div className="expansion-logo">
@@ -14,24 +14,21 @@ function ExpansionCard ({ expansion, expanded, onClick }) {
                 />
             </div>
 
-            
-                <div className={`expansion-overall ${expanded ? "visible" : ""}`}>
-                    <div className="expansion-inner">
-                        <div className="expansion-details-container">
-                            <p className="expansion-details"><strong>Release: </strong>{expansion.release}</p>
-                            <p className="expansion-details"><strong>Level Cap: </strong>{expansion.maxLvl}</p>
+            <div className={`expansion-overall ${expanded ? "visible" : ""}`}>
+                <div className="expansion-inner">
+                    <div className="expansion-details-container">
+                        <p className="expansion-details"><strong>Release: </strong>{expansion.release}</p>
+                        <p className="expansion-details"><strong>Level Cap: </strong>{expansion.maxLvl}</p>
 
-                            <div className="expansion-jobs">
-                                <p className="expansion-jobs"><strong>Jobs: </strong> {expansion.addedJobs.join(", ")}</p>
-                            </div>
+                        <div className="expansion-jobs">
+                            <p className="expansion-jobs"><strong>Jobs: </strong> {expansion.addedJobs.join(", ")}</p>
                         </div>
-
-                            <h2 className="expansion-overview-heading">Overview</h2>
-                            <p className="expansion-overview-details">{expansion.personalDescription}</p>
                     </div>
+
+                    <h2 className="expansion-overview-heading">Overview</h2>
+                    <p className="expansion-overview-details">{expansion.personalDescription}</p>
                 </div>
-                    
-            
+            </div>
         </div>
     )
 }

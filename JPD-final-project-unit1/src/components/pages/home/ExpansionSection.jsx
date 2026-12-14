@@ -24,7 +24,7 @@ function ExpansionSection () {
                             selectedExpansion === index ? null : index
                         );
                     }}
-                    />
+                />
             ))}
         </div>
     )

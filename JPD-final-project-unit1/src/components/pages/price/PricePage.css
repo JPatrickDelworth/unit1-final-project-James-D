@@ -10,11 +10,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    align-content: center;
-    justify-items: center;
     width: 100%;
     height: 100%;
-    gap: 4rem;
+    gap: 3rem;
 }
 
 .price-page-title {
@@ -34,11 +32,12 @@
     padding-left: 3%;
     padding-right: 3%;
     padding-bottom: 1.4%;
+    background: linear-gradient(145deg, #243449, #172436);
     border-radius: 12px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 
-#category-title {
+.category-title {
     display: flex;
     text-transform: capitalize;
     align-items: center;
@@ -60,7 +59,7 @@
 .comparison-header,
 .comparison-row {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: 1.3fr 1.5fr 1fr;
     width: 100%;
 }
 
@@ -68,14 +67,24 @@
     margin-bottom: 1rem;
     padding-bottom: .5rem;
     border-bottom: 1px solid #aaa;
+    color: var(--button-border);
     font-size: 18px;
     font-weight: bold;
 }
 
 .comparison-row {
     padding: .5rem 0;
+    border-bottom: 1px solid rgba(201, 168, 106, .25);
     font-family: "Noto Sans";
     font-size: 18px;
+}
+
+.comparison-row:last-child {
+    border-bottom: none;
+}
+
+.free-trial-value {
+    white-space: nowrap;
 }
 
 .checkmark {
@@ -108,17 +117,14 @@
     padding-left: 3%;
     padding-right: 3%;
     padding-bottom: 1.5%;
+    background: linear-gradient(145deg, #243449, #172436);
     border-radius: 12px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 
 .price-card, .service-card {
     width: 100%;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    padding-bottom: 1rem;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    padding: 0 2rem 1rem;
 }
 
 .price-card table {
@@ -135,7 +141,12 @@
 
 .price-card th {
     border-bottom: 1px solid #afafaf;
+    color: var(--button-border);
     text-align: left;
+}
+
+.price-card tbody tr:not(:last-child) {
+    border-bottom: 1px solid rgba(201, 168, 106, .25);
 }
 
 /* Expansion Digital Upgrades Overlay */
@@ -167,20 +178,7 @@
 }
 
 #upgrade-btn {
-    padding: 4px 10px;
     margin-bottom: 20px;
-    border: none;
-    border-radius: 8px;
-    background-color: white;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
-    font-family: "Noto Sans";
-    font-size: 16px;
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-
-#upgrade-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
 }
 
 #upgrade-popup {
@@ -191,13 +189,15 @@
     margin: 2rem;
     padding: 1.5%;
     overflow-y: auto;
-    border-radius: 12px;
-    background-color: white;
     box-shadow: 5px 4px 8px rgba(0, 0, 0, .5);
 }
 
 #upgrade-title-container {
     line-height: 1.25;
+}
+
+#upgrade-popup .price-page-title {
+    color: var(--section-title-color);
 }
 
 #upgrade-subtitle {
@@ -206,16 +206,9 @@
 }
 
 .upgrade-card {
-    padding-left: 2rem;
-    padding-right: 2rem;
-    padding-bottom: 1rem;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
-}
-
-.upgrade-card {
     max-width: 800px;
     margin: 0 auto 3rem auto;
+    padding: 0 2rem 1rem;
 }
 
 .upgrade-header,
@@ -236,6 +229,9 @@
 
 .price-badge {
     padding-top: 1.5rem;
+    color: var(--button-border);
+    font-size: 1.25rem;
+    font-weight: 700;
     font-family: "Noto Sans";
 }
 
@@ -245,26 +241,7 @@
     font-family: "Noto Sans";
     font-size: 19px;
     line-height: 1.5;
-}
-
-.service-description {
-    white-space-collapse: preserve-breaks;
-}
-
-#close-btn-container {
-    display: flex;
-    justify-content: center;
-}
-
-#close-btn {
-    width: 70px;
-    padding: 2px;
-    border: none;
-    border-radius: 8px;
-    background-color: white;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
-    font-family: "Noto Sans";
-    font-size: 16px;
+    white-space: pre-line;
 }
 
 /* Services Information */
@@ -289,6 +266,7 @@
     font-family: "Noto Sans";
     font-size: 18px;
     line-height: 1.5;
+    color: var(--button-text);
 }
 
 /* Data Centers */
@@ -300,12 +278,8 @@
     align-items: center;
     width: 70%;
     line-height: .7;
-}
-
-#datacenter-head {
-    padding-bottom: 1%;
-    font-size: 40px;
-    font-weight: bold;
+    padding-top: 0;
+    margin-top: -4rem;
 }
 
 #region-button-container {
@@ -314,24 +288,21 @@
     gap: 1rem;
     width: 52%;
     border-radius: 12px;
+    padding-bottom: 2rem;
+}
+
+.region-button.active {
+    border-color: var(--button-border);
+    background: linear-gradient(145deg, #43556c, #344961);
+    box-shadow: 0 0 14px rgba(201, 168, 106, .35);
 }
 
 .region-button {
     flex-shrink: 0;
     margin-top: 20px;
-    padding: 10px 5%;
-    border: none;
-    border-radius: 12px;
-    background-color: white;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
-    font-family: "Noto Sans";
+    height: 36px;
+    box-sizing: border-box;
     font-size: 20px;
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.region-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
 }
 
 #server-container {
@@ -339,23 +310,23 @@
     justify-content: center;
     align-items: flex-start;
     flex-wrap: nowrap;
-    width: fit-content;
-    min-height: 600px;
-    margin-bottom: 5%;
+    width: 90%;
+    max-width: 1300px;
+    height: 600px;
+    margin-bottom: 6rem;
     gap: 2rem;
     border-radius: 20px;
+    box-sizing: border-box;
 }
 
 .datacenter-card {
     display: flex;
     flex-direction: column;
     width: 300px;
-    height: 100%;
+    height: auto;
     min-height: 450px;
     padding: 20px;
     box-sizing: border-box;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 
 .datacenter-title {
@@ -377,7 +348,7 @@
 }
 
 .world-name::before {
-    content: "♦";
+    content: "\25C6";
     margin-left: 0;
     padding-right: 10px;
     color: #4caf50;
@@ -412,6 +383,7 @@
     #server-container {
         flex-wrap: wrap;
         width: 90%;
+        height: 950px;
         gap: 1rem;
     }
 
@@ -440,7 +412,11 @@
 
     .comparison-header,
     .comparison-row {
-        grid-template-columns: 1.5fr 1fr 1fr;
+        grid-template-columns: 1.2fr 1.5fr 1fr;
+    }
+
+    .free-trial-value {
+        white-space: normal;
     }
 
     .price-card th,
@@ -473,7 +449,7 @@
 
     #server-container {
         width: 95%;
-        min-height: 0;
+        height: 950px;
     }
 
     .datacenter-card {
@@ -484,6 +460,10 @@
 }
 
 @media (max-width: 500px) {
+    #server-container {
+        height: 1700px;
+    }
+
     .datacenter-card {
         width: 100%;
     }

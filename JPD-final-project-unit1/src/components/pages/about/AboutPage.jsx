@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import LogoContainer from "../../layout/LogoContainer"
+import Button from '../../ui/Button.jsx'
 import { aboutMe } from '../../data/aboutme.js'
 import './AboutPage.css'
 
@@ -12,17 +13,17 @@ function AboutPage() {
             name: "Heironymus Bosch",
             email: "hgbosch@yesThisIsPurgatory.com",
             comment: "Your quaint little attempt at a website has temporarily quelled the horrific visage of the netherworld that plagues my canvas.",
-            date: "November 14, 1485  • 3:07 AM"
+            date: "November 14, 1485  \u2022 3:07 AM"
         },
         {
             name: "The McGriddle",
             email: "breakfastbitch@imluvinit.com",
             comment: "Eat me, and know heartburn.",
-            date: "December 09, 2026  • 10:17 PM"
+            date: "December 09, 2026  \u2022 10:17 PM"
         }
     ];
 
-    const [comments, setComments] = useState (() => {
+    const [comments, setComments] = useState(() => {
         const savedComments = localStorage.getItem("comments");
 
         if(savedComments) {
@@ -68,27 +69,27 @@ function AboutPage() {
                 month: "long",
                 day: "numeric",
                 year: "numeric"
-            }) + " • " +
+            }) + " \u2022 " +
             now.toLocaleTimeString ("en-US", {
                 hour: "numeric",
                 minute: "2-digit",
                 hour12: true
             });
 
-            setComments ([
-                {
-                    name: formData.name,
-                    email: formData.email,
-                    comment: formData.comment,
-                    date: currentDate
-                },
-                ...comments
-            ]);
-            setFormData ({
-                name: "",
-                email: "",
-                comment: ""
-            })
+        setComments([
+            {
+                name: formData.name,
+                email: formData.email,
+                comment: formData.comment,
+                date: currentDate
+            },
+            ...comments
+        ]);
+        setFormData({
+            name: "",
+            email: "",
+            comment: ""
+        })
 
     }
 
@@ -98,14 +99,14 @@ function AboutPage() {
                 <LogoContainer />
             </div>
             <section id="about-info-container">
-                <div id="about-title-container">
+                <div>
                     <h1 id="about-title">About Me</h1>
                 </div>
                 <div id="about-text-container">
-                    <div id="about-text">{aboutMe}</div>
+                    <div id="about-text" className="card-style">{aboutMe}</div>
                 </div>
             </section>
-            <section id="form-box-container">
+            <section id="form-box-container" className="card-style">
                 <div id="submission-form-title-container">
                     <h2 id="submission-form-title">Visitor Reply Submission Form</h2>
                 </div>
@@ -156,7 +157,7 @@ function AboutPage() {
                                 }}
                             required
                         />
-                        <input id="submit-button" type="submit" value="Submit" />
+                        <Button id="submit-button" type="submit">Submit</Button>
                     </form>
                     {validationMessage !== "" && (
                         <div 
@@ -164,14 +165,14 @@ function AboutPage() {
                             onClick={() => setValidationMessage("")}
                         >
                             <div 
-                                className="validation-modal" 
+                                className="validation-modal card-style"
                                 role="dialog" aria-modal="true"
                                 onClick={(event) => event.stopPropagation()}
                             >
                                 <p>{validationMessage}</p>
-                                <button id="close" onClick={() => setValidationMessage("")}>
+                                <Button id="close" onClick={() => setValidationMessage("")}>
                                     Close
-                                </button>
+                                </Button>
                             </div>
                         </div>
                     )}
@@ -179,14 +180,14 @@ function AboutPage() {
             </section>
             <section id="comment-container">
                 <h2 id="comments-title">Visitor Comments</h2>
-                <div id="comments-list">
+                <div id="comments-list" className="card-style">
                     {comments.slice(0, maxComments).map((comment, index) => (
                         <div className="comment-card" key={index}>
                             <div className="comment-header">
-                                <div id="comment-name-data">{comment.name}</div>
-                                <div id="comment-date">{comment.date}</div>
+                                <div className="comment-name-data">{comment.name}</div>
+                                <div className="comment-date">{comment.date}</div>
                             </div>
-                            <p id="comment-text-data">{comment.comment}</p>
+                            <p className="comment-text-data">{comment.comment}</p>
                         </div>
                     ))}                    
                 </div>

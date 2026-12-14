@@ -1,20 +1,30 @@
 /* Global Layout and Style */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap');
 
 :root {
     font-family: "Noto Sans", sans-serif;
-    color: #242424;
-    background-color: #fff;
+    color: var(--text-color);
+    background-color: #101827;
 
     --font-heading: "Noto Serif", serif;
     --font-body: "Noto Sans", sans-serif;
-    --text-color: #242424;
-    --muted-text: #666;
+    --text-color: #f5e8c8;
+    --muted-text: #c9d1dc;
     --border-color: #d5d5d5;
-    --card-background: #fff;
+    --container-background: #1d2a3a;
+    --card-background: #303b4d;
+    --card-hover-background: #3b4a60;
+    --card-text: #f5e8c8;
     --button-radius: 8px;
+    --button-background: #1d2a3a;
+    --button-hover-background: #2f4963;
+    --button-text: #f5e8c8;
+    --button-border: #c9a86a;
+    --header-footer-background: #0b1320;
+    --section-title-color: #c9a86a;
     --transition-standard: .25s ease;
+    --page-footer-gap: 4rem;
 }
 
 body {
@@ -22,6 +32,19 @@ body {
     color: var(--text-color);
     font-family: var(--font-body);
     line-height: 1.5;
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(47, 73, 99, .4),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #101827 0%,
+            #182438 50%,
+            #101827 100%
+        );
+    background-attachment: fixed;
 }
 
 button,
@@ -36,7 +59,7 @@ h3,
 h4,
 h5,
 h6 {
-    color: var(--text-color);
+    color: var(--section-title-color);
     font-family: var(--font-heading);
     line-height: 1.25;
 }
@@ -85,13 +108,24 @@ textarea:focus-visible {
 
 /* Shared Style Section */
 
+.card-style {
+    border-radius: 12px;
+    background: linear-gradient(145deg, #39475a, #293548);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    color: var(--card-text);
+}
+
+.card-style :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--card-text);
+}
+
 #name,
 #email,
 #message {
     border: 1px solid var(--border-color);
     border-radius: var(--button-radius);
     background-color: #fff;
-    color: var(--text-color);
+    color: var(--card-text);
     font-family: var(--font-body);
 }
 

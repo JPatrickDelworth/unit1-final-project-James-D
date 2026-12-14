@@ -25,8 +25,6 @@
     display: block;
     width: 72%;
     padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
     line-height: 1.5;
     text-align: left;
 }
@@ -42,7 +40,17 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 80%;
+    max-width: 1000px;
+    padding: 0 2rem 2rem;
+    margin-top: 3rem;
+    box-sizing: border-box;
+}
+
+#submission-form-title-container {
     width: 100%;
+    border-bottom: 1px solid rgba(201, 168, 106, .6);
+    text-align: center;
 }
 
 #form-container {
@@ -70,6 +78,7 @@
     padding: 10px;
     border: none;
     border-radius: 12px;
+    background-color: var(--card-background);
     box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 
@@ -86,6 +95,7 @@
     padding: 10px;
     border: none;
     border-radius: 12px;
+    background-color: var(--card-background);
     box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 
@@ -93,19 +103,6 @@
 #close {
     width: 100px;
     margin-top: 20px;
-    padding: 10px;
-    border: none;
-    border-radius: 12px;
-    background-color: white;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
-    transition: var(--transition-standard);
-    cursor: pointer;
-}
-
-#submit-button:hover,
-#close:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 9px rgba(0, 0, 0, .2);
 }
 
 /* Visitor Comments Section */
@@ -115,6 +112,7 @@
     flex-direction: column;
     align-items: center;
     padding: 20px;
+    padding-bottom: var(--page-footer-gap);
 }
 
 #comments-title {
@@ -125,32 +123,34 @@
 #comments-list {
     align-items: center;
     padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
 }
 
 .comment-card {
-    padding: 20px 0;
+    padding: 1.25rem 0;
 }
 
 .comment-header {
-    padding-bottom: .5rem;
+    padding-bottom: .75rem;
     border-bottom: 1px solid #ccc;
     margin-bottom: 1rem;
 }
 
-#comment-name-data {
+.comment-name-data {
     padding-bottom: 5px;
+    color: var(--button-border);
+    font-size: 1.05rem;
     font-weight: bold;
 }
 
-#comment-date {
-    color: #666;
+.comment-date {
+    color: var(--muted-text);
+    font-size: .9rem;
     font-style: italic;
 }
 
-#comment-text-data {
+.comment-text-data {
     margin: 1rem 0 0;
+    color: var(--card-text);
     line-height: 1.5;
 }
 
@@ -168,19 +168,8 @@
 
 .validation-modal {
     padding: 25px;
-    border-radius: 12px;
-    background-color: white;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
     text-align: center;
 }
-
-#close {
-    border-radius: 12px;
-    border: none;
-    background-color: white;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
-}
-
 
 /* Media Queries */
 
@@ -209,6 +198,11 @@
         width: 90%;
         padding: 15px;
         box-sizing: border-box;
+    }
+
+    #form-box-container {
+        width: 90%;
+        padding: 0 1rem 1.5rem;
     }
 
     #id-form-container {
