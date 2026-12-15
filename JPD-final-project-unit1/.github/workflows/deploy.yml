@@ -22,9 +22,7 @@ jobs:
   # Job 1: build the site and package the output
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: JPD-final-project-unit1 # the root of the repository
+    
     steps:
       - name: Check out the code
         uses: actions/checkout@v7
